@@ -22,8 +22,25 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build
+        run: ./gradlew clean build jacocoTestReport --rerun-tasks
+      - name: capture test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Test Results
+          path: |
+            build/test-results/test/
+            build/reports/tests/test/
+      - name: capture coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: Coverage Report
+          path: |
+            build/reports/jacoco/test/
+            build/reports/jacoco/test/jacocoTestReport.xml
       - name: capture build artifacts
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: Artifacts

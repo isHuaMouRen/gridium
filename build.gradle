@@ -1,6 +1,7 @@
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 	id 'maven-publish'
+	id 'jacoco'
 }
 
 repositories {
@@ -36,6 +37,20 @@ dependencies {
 
 tasks.withType(Test).configureEach {
 	useJUnitPlatform()
+	finalizedBy tasks.named('jacocoTestReport')
+}
+
+jacoco {
+	toolVersion = "0.8.14"
+}
+
+tasks.named('jacocoTestReport', JacocoReport).configure {
+	dependsOn tasks.named('test')
+	reports {
+		xml.required = true
+		html.required = true
+		csv.required = false
+	}
 }
 
 processResources {
