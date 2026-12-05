@@ -2,10 +2,10 @@
 
 ## P0：降低发布回归风险
 
-* [ ] 补充渲染适配的回归测试
+* [x] 补充渲染适配的回归测试
   + [x] 覆盖文本、矩形、渐变、纹理、精灵、线条、轮廓、物品和实体预览等主要控件。
-  + [ ] 验证布局尺寸、最终像素坐标、颜色、阴影、UV 区域、纹理源区域和其他绘制参数不会被布局过程意外改变。
-  + [ ] 补充 `MinecraftGridRenderer` 对目标 Minecraft 26.3 原生绘制重载的参数和调用测试。
+  + [x] 验证布局尺寸、最终像素坐标、颜色、阴影、UV 区域、纹理源区域和其他绘制参数不会被布局过程意外改变。
+  + [x] 补充 `MinecraftGridRenderer` 对目标 Minecraft 26.3 原生绘制重载的参数和调用测试。
 * [ ] 建立公开 API 兼容性基线
   + [ ] 记录 `Text`、`TextureRectangle`、`SpriteRectangle`、`Grid`、`StackPanel` 和 `FrameworkElement` 的稳定公共 API。
   + [ ] 在 CI 中检查公开类、构造器、方法和重载是否被意外删除或修改。

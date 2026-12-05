@@ -16,6 +16,7 @@ import me.hua.gridium.core.HorizontalAlignment;
 import me.hua.gridium.core.Rect;
 import me.hua.gridium.core.RenderTransform;
 import me.hua.gridium.core.Size;
+import me.hua.gridium.core.Thickness;
 import me.hua.gridium.core.VerticalAlignment;
 import me.hua.gridium.layout.Grid;
 import me.hua.gridium.testutil.RecordingGridRenderer;
@@ -41,6 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RenderDispatchTest {
 	@Test
@@ -161,6 +163,74 @@ class RenderDispatchTest {
 		assertFalse(text.drawsShadow());
 		assertBounds(rectangle.getBounds(), new Rect(3.0, 5.0, 12.0, 8.0));
 		assertBounds(text.getBounds(), new Rect(21.0, 34.0, 40.0, 9.0));
+	}
+
+	@Test
+	void layoutAndPixelRoundingPreserveTextAndRectangleDrawingProperties() {
+		Rectangle rectangle = new Rectangle(12.0, 8.0, 0x7F123456)
+				.setMargin(new Thickness(2.0, 3.0, 4.0, 5.0));
+		Text text = new Text(testFont(), "Gridium", 0xFFABCDEF, true)
+				.setMargin(new Thickness(1.0, 2.0, 3.0, 4.0));
+		Grid grid = new Grid();
+		grid.add(rectangle);
+
+		grid.measure(new Size(100.0, 80.0));
+		grid.arrange(new Rect(10.6, 20.4, 100.0, 80.0));
+		text.arrange(new Rect(15.4, 25.6, 42.0, 10.0));
+
+		PixelBounds rectangleBounds = PixelBounds.from(rectangle.getBounds());
+		assertEquals(13, rectangleBounds.left());
+		assertEquals(23, rectangleBounds.top());
+		assertEquals(25, rectangleBounds.right());
+		assertEquals(31, rectangleBounds.bottom());
+		assertEquals(12, rectangleBounds.width());
+		assertEquals(8, rectangleBounds.height());
+		assertEquals(0x7F123456, rectangle.getColor());
+		assertEquals(0xFFABCDEF, text.getColor());
+		assertTrue(text.drawsShadow());
+		assertEquals("Gridium", text.getString());
+		assertEquals(1.0, text.getMargin().getLeft());
+		assertEquals(2.0, text.getMargin().getTop());
+		assertEquals(3.0, text.getMargin().getRight());
+		assertEquals(4.0, text.getMargin().getBottom());
+	}
+
+	@Test
+	void layoutPreservesSpriteSourceRegionColorAndFinalPixelBounds() {
+		SpriteRectangle sprite = new SpriteRectangle(
+				RenderPipelines.GUI_TEXTURED,
+				Identifier.fromNamespaceAndPath("gridium", "layout-preserved"),
+				31.0,
+				19.0,
+				128,
+				96,
+				7,
+				11,
+				13,
+				17,
+				0x7F12AB34
+		).setHorizontalAlignment(HorizontalAlignment.RIGHT)
+				.setVerticalAlignment(VerticalAlignment.BOTTOM)
+				.setMargin(new Thickness(1.0, 2.0, 3.0, 4.0));
+		Grid grid = new Grid();
+		grid.add(sprite);
+
+		grid.measure(new Size(100.0, 80.0));
+		grid.arrange(new Rect(10.6, 20.4, 100.0, 80.0));
+
+		PixelBounds bounds = PixelBounds.from(sprite.getBounds());
+		assertEquals(77, bounds.left());
+		assertEquals(77, bounds.top());
+		assertEquals(108, bounds.right());
+		assertEquals(96, bounds.bottom());
+		assertEquals(31, bounds.width());
+		assertEquals(19, bounds.height());
+		assertEquals(0x7F12AB34, sprite.getColor());
+		assertEquals(
+				new SpriteRectangle.SourceRegion(128, 96, 7, 11, 13, 17),
+				sprite.getSourceRegion()
+		);
+		assertSame(RenderPipelines.GUI_TEXTURED, sprite.getRenderPipeline());
 	}
 
 	@Test
