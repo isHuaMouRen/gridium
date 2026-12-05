@@ -1,9 +1,13 @@
 package me.hua.gridium.rendering;
 
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import me.hua.gridium.controls.ItemDecorations;
+import me.hua.gridium.controls.EntityPreview;
 import me.hua.gridium.controls.HorizontalLine;
+import me.hua.gridium.controls.GradientRectangle;
+import me.hua.gridium.controls.ItemDecorations;
+import me.hua.gridium.controls.ItemIcon;
 import me.hua.gridium.controls.Rectangle;
+import me.hua.gridium.controls.RectangleOutline;
 import me.hua.gridium.controls.SpriteRectangle;
 import me.hua.gridium.controls.Text;
 import me.hua.gridium.controls.TextureRectangle;
@@ -17,10 +21,13 @@ import me.hua.gridium.layout.Grid;
 import me.hua.gridium.testutil.RecordingGridRenderer;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.InvocationHandler;
@@ -244,6 +251,95 @@ class RenderDispatchTest {
 		ItemDecorations decorations = new ItemDecorations(testFont(), ItemStack.EMPTY);
 
 		assertNull(decorations.getCountText());
+	}
+
+	@Test
+	void renderDispatchPreservesGradientAndOutlineDrawingProperties() {
+		GradientRectangle gradient = new GradientRectangle(
+				24.0,
+				16.0,
+				0xFF123456,
+				0xFFABCDEF
+		);
+		RectangleOutline outline = new RectangleOutline(18.0, 12.0, 0x7F445566);
+		gradient.arrange(new Rect(2.0, 4.0, 24.0, 16.0));
+		outline.arrange(new Rect(30.0, 34.0, 18.0, 12.0));
+		RecordingGridRenderer recordingRenderer = new RecordingGridRenderer();
+
+		gradient.render(recordingRenderer.renderer());
+		outline.render(recordingRenderer.renderer());
+
+		assertEquals(2, recordingRenderer.calls().size());
+		assertEquals("render", recordingRenderer.calls().get(0).methodName());
+		assertSame(gradient, recordingRenderer.calls().get(0).arguments()[0]);
+		assertEquals(0xFF123456, gradient.getFirstColor());
+		assertEquals(0xFFABCDEF, gradient.getSecondColor());
+		assertBounds(gradient.getBounds(), new Rect(2.0, 4.0, 24.0, 16.0));
+		assertEquals("render", recordingRenderer.calls().get(1).methodName());
+		assertSame(outline, recordingRenderer.calls().get(1).arguments()[0]);
+		assertEquals(0x7F445566, outline.getColor());
+		assertBounds(outline.getBounds(), new Rect(30.0, 34.0, 18.0, 12.0));
+	}
+
+	@Test
+	void renderDispatchPreservesItemIconAndDecorationProperties() {
+		ItemIcon icon = new ItemIcon(ItemStack.EMPTY, 1234);
+		ItemDecorations decorations = new ItemDecorations(
+				testFont(),
+				ItemStack.EMPTY,
+				"64"
+		);
+		icon.arrange(new Rect(5.0, 6.0, 16.0, 16.0));
+		decorations.arrange(new Rect(25.0, 26.0, 16.0, 16.0));
+		RecordingGridRenderer recordingRenderer = new RecordingGridRenderer();
+
+		icon.render(recordingRenderer.renderer());
+		decorations.render(recordingRenderer.renderer());
+
+		assertEquals(2, recordingRenderer.calls().size());
+		assertEquals("render", recordingRenderer.calls().get(0).methodName());
+		assertSame(icon, recordingRenderer.calls().get(0).arguments()[0]);
+		assertSame(ItemStack.EMPTY, icon.getItemStack());
+		assertEquals(1234, icon.getSeed());
+		assertNull(icon.getOwner());
+		assertBounds(icon.getBounds(), new Rect(5.0, 6.0, 16.0, 16.0));
+		assertEquals("render", recordingRenderer.calls().get(1).methodName());
+		assertSame(decorations, recordingRenderer.calls().get(1).arguments()[0]);
+		assertSame(ItemStack.EMPTY, decorations.getItemStack());
+		assertEquals("64", decorations.getCountText());
+		assertBounds(decorations.getBounds(), new Rect(25.0, 26.0, 16.0, 16.0));
+	}
+
+	@Test
+	void renderDispatchPreservesEntityPreviewProperties() {
+		EntityRenderState renderState = new EntityRenderState();
+		EntityRenderState replacementState = new EntityRenderState();
+		EntityPreview preview = new EntityPreview(
+				renderState,
+				64.0,
+				48.0,
+				24.0F,
+				new Vector3f(3.0F, 4.0F, 5.0F),
+				new Quaternionf().rotateY(0.5F),
+				new Quaternionf().rotateX(0.25F)
+		);
+		preview.setRenderState(replacementState);
+		preview.arrange(new Rect(40.0, 50.0, 64.0, 48.0));
+		RecordingGridRenderer recordingRenderer = new RecordingGridRenderer();
+
+		preview.render(recordingRenderer.renderer());
+
+		assertEquals(1, recordingRenderer.calls().size());
+		assertEquals("render", recordingRenderer.calls().getFirst().methodName());
+		assertSame(preview, recordingRenderer.calls().getFirst().arguments()[0]);
+		assertSame(replacementState, preview.getRenderState());
+		assertEquals(24.0F, preview.getScale());
+		assertEquals(3.0F, preview.getTranslation().x());
+		assertEquals(4.0F, preview.getTranslation().y());
+		assertEquals(5.0F, preview.getTranslation().z());
+		assertEquals(new Quaternionf().rotateY(0.5F), preview.getRotation());
+		assertEquals(new Quaternionf().rotateX(0.25F), preview.getOverrideCameraAngle());
+		assertBounds(preview.getBounds(), new Rect(40.0, 50.0, 64.0, 48.0));
 	}
 
 	private static void assertBlitCall(BlitCall call, Object... expectedArguments) {
