@@ -1,5 +1,15 @@
 # Change Logs
 
+## 1.0.1+26.3
+
+### Changes
+
+* The `MinecraftWidget` component and layout/render transforms can no longer be attached to the same container.
+
+### Fixes
+
+* Fixed a missing underline for the heading on the `Layout & Widgets` page.
+
 ## 1.0.0+26.3
 
 * Release the first stable version!
