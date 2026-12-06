@@ -161,6 +161,14 @@ grid.add(new MinecraftWidget(button)
 
 `MinecraftWidget` is only responsible for layout adaptation, and the content of the Widget is still controlled by the native Button. Since native hitboxes do not follow Gridium's visual transformations, `MinecraftWidget` does not support layout scaling and rendering transformations, nor does it automatically crop drawing or input areas. `addWidget(...)` is used to register input. Do not use `addRenderableWidget(...)` to register native drawing at the same time; the Gridium bridge is responsible for extracting and drawing the Widget.
 
+The responsibilities are deliberately separate:
+
+* `Screen.addWidget(...)` registers the native Widget with Minecraft's input system.
+* `MinecraftWidget` applies Gridium's measured and arranged bounds to the native Widget's position and size.
+* `Grid.draw(...)` extracts and renders the native Widget; it does not additionally call `addRenderableWidget(...)`.
+
+Do not register the same Widget with both `addWidget(...)` and `addRenderableWidget(...)`. Minecraft and Gridium would otherwise own separate rendering paths. `Panel.remove(...)` and `Panel.clear()` only remove elements from Gridium layout; they do not unregister native Widgets from the `Screen`. Screen lifecycle code remains responsible for adding and removing Widget registrations.
+
 ## More examples
 
 The warehouse demo screen shows a variety of controls, layouts and drawing adaptations: [DemoScreen.java](./src/main/java/me/hua/gridium/screen/DemoScreen.java), [DemoWidgetsScreen.java](./src/main/java/me/hua/gridium/screen/DemoWidgetsScreen.java).

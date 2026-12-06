@@ -14,6 +14,19 @@ import java.util.Objects;
  * Adapts a native Minecraft widget to Grid layout. Register the wrapped widget with its Screen
  * using {@code addWidget}, not {@code addRenderableWidget}; this element extracts its render state.
  *
+ * <p>The registration roles are deliberately separate:
+ * <ul>
+ *   <li>{@code Screen.addWidget(...)} registers the widget with Minecraft's input system.</li>
+ *   <li>{@link MinecraftWidget} applies Gridium layout bounds to the native widget.</li>
+ *   <li>{@code Grid.draw(...)} extracts and renders the widget through
+ *       {@code MinecraftGridRenderer}.</li>
+ * </ul>
+ * Do not call both {@code addWidget(...)} and {@code addRenderableWidget(...)} for the same widget,
+ * because that would register rendering twice and leave Gridium without control of the widget's
+ * layout position. Removing or clearing a {@link me.hua.gridium.layout.Panel} does not unregister
+ * the widget from the {@code Screen}; Screen lifecycle code remains responsible for widget
+ * registration and removal.</p>
+ *
  * <p>Layout scaling and visual render transforms are not supported because they would separate the
  * rendered widget from its native hitbox. The native widget's hitbox follows the independently
  * rounded edges of the arranged {@link Rect}, and may extend beyond a panel or the screen viewport;

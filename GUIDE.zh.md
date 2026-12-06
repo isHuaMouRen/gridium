@@ -161,6 +161,14 @@ grid.add(new MinecraftWidget(button)
 
 `MinecraftWidget` 只负责布局适配，Widget 的内容仍由原生 Button 控制。由于原生 hitbox 不跟随 Gridium 的视觉变换， `MinecraftWidget` 不支持布局缩放和渲染变换，也不会自动裁剪绘制或输入区域。 `addWidget(...)` 用于注册输入，不要用 `addRenderableWidget(...)` 同时注册原生绘制；由 Gridium 桥接负责提取并绘制该 Widget。
 
+三者职责明确分开：
+
+* `Screen.addWidget(...)`：向 Minecraft 注册原生 Widget 的输入处理。
+* `MinecraftWidget`：把 Gridium 的测量、排列结果应用到原生 Widget 的位置和尺寸。
+* `Grid.draw(...)`：提取并绘制原生 Widget，不再调用一次 `addRenderableWidget(...)`。
+
+不要同时用 `addWidget(...)` 和 `addRenderableWidget(...)` 注册同一个 Widget，否则它可能被 Minecraft 渲染一次、Gridium 再渲染一次。`Panel.remove(...)` 和 `Panel.clear()` 只移除 Gridium 布局中的元素，不会从 Screen 的输入系统注销原生 Widget；需要完全移除 Widget 时，应由 Screen 生命周期代码同时维护注册与注销。
+
 ## 更多示例
 
 仓库演示屏幕展示了多种控件、布局和绘制适配：[DemoScreen.java](./src/main/java/me/hua/gridium/screen/DemoScreen.java)、[DemoWidgetsScreen.java](./src/main/java/me/hua/gridium/screen/DemoWidgetsScreen.java)。
