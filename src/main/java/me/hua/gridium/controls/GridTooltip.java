@@ -11,6 +11,7 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -103,12 +104,11 @@ public final class GridTooltip {
 		switch (contentType) {
 			case COMPONENTS -> graphics.setTooltipForNextFrame(
 					font,
-					components,
+					componentsWithSpacing(),
 					image,
 					x,
 					y,
-					style,
-					extraSpaceAfterFirstLine
+					style
 			);
 			case FORMATTED_LINES -> graphics.setTooltipForNextFrame(
 					font,
@@ -122,6 +122,18 @@ public final class GridTooltip {
 			);
 			case ITEM_STACK -> graphics.setTooltipForNextFrame(font, itemStack, x, y);
 		}
+	}
+
+	private List<Component> componentsWithSpacing() {
+		if (!extraSpaceAfterFirstLine || components.size() < 2) {
+			return components;
+		}
+
+		List<Component> spacedComponents = new ArrayList<>(components.size() + 1);
+		spacedComponents.add(components.getFirst());
+		spacedComponents.add(Component.empty());
+		spacedComponents.addAll(components.subList(1, components.size()));
+		return spacedComponents;
 	}
 
 	private enum ContentType {

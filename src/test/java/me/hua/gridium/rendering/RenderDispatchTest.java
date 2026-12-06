@@ -1,6 +1,6 @@
 package me.hua.gridium.rendering;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import me.hua.gridium.controls.EntityPreview;
 import me.hua.gridium.controls.HorizontalLine;
 import me.hua.gridium.controls.GradientRectangle;

@@ -1,8 +1,8 @@
 package me.hua.gridium.controls;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.textures.GpuSampler;
-import com.mojang.renderpearl.api.textures.GpuTextureView;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.textures.GpuSampler;
+import com.mojang.blaze3d.textures.GpuTextureView;
 import me.hua.gridium.core.FrameworkElement;
 import me.hua.gridium.core.Size;
 import me.hua.gridium.rendering.GridRenderer;

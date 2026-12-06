@@ -1,6 +1,6 @@
 package me.hua.gridium.controls;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import me.hua.gridium.core.FrameworkElement;
 import me.hua.gridium.core.Size;
 import me.hua.gridium.rendering.GridRenderer;

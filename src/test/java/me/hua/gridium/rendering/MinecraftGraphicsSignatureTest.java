@@ -1,8 +1,8 @@
 package me.hua.gridium.rendering;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.textures.GpuSampler;
-import com.mojang.renderpearl.api.textures.GpuTextureView;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.textures.GpuSampler;
+import com.mojang.blaze3d.textures.GpuTextureView;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.render.TextureSetup;
@@ -327,8 +327,32 @@ class MinecraftGraphicsSignatureTest {
 		);
 	}
 
+	@Test
+	void targetMinecraftSupportsGridiumTooltipOverloads() throws NoSuchMethodException {
+		assertMethod(
+				"setTooltipForNextFrame",
+				Font.class,
+				java.util.List.class,
+				java.util.Optional.class,
+				int.class,
+				int.class,
+				Identifier.class
+		);
+		assertMethod(
+				"setTooltipForNextFrame",
+				Font.class,
+				java.util.List.class,
+				java.util.Optional.class,
+				net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner.class,
+				int.class,
+				int.class,
+				boolean.class,
+				Identifier.class
+		);
+	}
+
 	private static void assertMethod(String name, Class<?>... parameterTypes) throws NoSuchMethodException {
 		Method method = GuiGraphicsExtractor.class.getDeclaredMethod(name, parameterTypes);
-		assertNotNull(method, "Missing Minecraft 26.3 GuiGraphicsExtractor method: " + name);
+		assertNotNull(method, "Missing Minecraft 26.2 GuiGraphicsExtractor method: " + name);
 	}
 }

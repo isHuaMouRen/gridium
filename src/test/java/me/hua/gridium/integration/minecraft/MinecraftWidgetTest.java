@@ -404,7 +404,7 @@ class MinecraftWidgetTest {
 		widget.setEditable(false);
 		widget.setFocused(true);
 		MinecraftWidget element = new MinecraftWidget(widget);
-		KeyEvent backspace = new KeyEvent(0, 8, 0);
+		KeyEvent backspace = new KeyEvent(259, 0, 0);
 
 		element.setVisible(false);
 
