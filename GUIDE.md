@@ -166,8 +166,11 @@ The responsibilities are deliberately separate:
 * `Screen.addWidget(...)` registers the native Widget with Minecraft's input system.
 * `MinecraftWidget` applies Gridium's measured and arranged bounds to the native Widget's position and size.
 * `Grid.draw(...)` extracts and renders the native Widget; it does not additionally call `addRenderableWidget(...)`.
+* `Screen.removeWidget(...)` unregisters an individual Widget when it is dynamically removed; use `Screen.clearWidgets()` when rebuilding all Screen widgets, then register them again from `init()`.
 
 Do not register the same Widget with both `addWidget(...)` and `addRenderableWidget(...)`. Minecraft and Gridium would otherwise own separate rendering paths. `Panel.remove(...)` and `Panel.clear()` only remove elements from Gridium layout; they do not unregister native Widgets from the `Screen`. Screen lifecycle code remains responsible for adding and removing Widget registrations.
+
+Therefore, dynamically removing one Widget requires the Screen to call both `Panel.remove(...)` and `removeWidget(...)`. When clearing a layout, the Screen must decide whether its lifecycle also requires `clearWidgets()`; `Panel.clear()` does not unregister Screen widgets.
 
 ## More examples
 

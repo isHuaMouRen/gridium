@@ -166,8 +166,11 @@ grid.add(new MinecraftWidget(button)
 * `Screen.addWidget(...)`：向 Minecraft 注册原生 Widget 的输入处理。
 * `MinecraftWidget`：把 Gridium 的测量、排列结果应用到原生 Widget 的位置和尺寸。
 * `Grid.draw(...)`：提取并绘制原生 Widget，不再调用一次 `addRenderableWidget(...)`。
+* `Screen.removeWidget(...)`：动态移除单个 Widget 时注销它；重建 Screen 的全部 Widget 时可使用 `Screen.clearWidgets()`，再由 `init()` 重新注册。
 
 不要同时用 `addWidget(...)` 和 `addRenderableWidget(...)` 注册同一个 Widget，否则它可能被 Minecraft 渲染一次、Gridium 再渲染一次。`Panel.remove(...)` 和 `Panel.clear()` 只移除 Gridium 布局中的元素，不会从 Screen 的输入系统注销原生 Widget；需要完全移除 Widget 时，应由 Screen 生命周期代码同时维护注册与注销。
+
+因此，动态移除单个 Widget 时，Screen 应同时调用 `Panel.remove(...)` 和 `removeWidget(...)`；清空布局时，Screen 还需根据自身生命周期决定是否调用 `clearWidgets()`。`Panel.clear()` 不会代替 Screen 的注销操作。
 
 ## 更多示例
 

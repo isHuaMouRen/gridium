@@ -20,12 +20,14 @@ import java.util.Objects;
  *   <li>{@link MinecraftWidget} applies Gridium layout bounds to the native widget.</li>
  *   <li>{@code Grid.draw(...)} extracts and renders the widget through
  *       {@code MinecraftGridRenderer}.</li>
+ *   <li>{@code Screen.removeWidget(...)} unregisters a widget removed from the Screen; use
+ *       {@code Screen.clearWidgets()} when rebuilding all Screen widgets.</li>
  * </ul>
  * Do not call both {@code addWidget(...)} and {@code addRenderableWidget(...)} for the same widget,
  * because that would register rendering twice and leave Gridium without control of the widget's
  * layout position. Removing or clearing a {@link me.hua.gridium.layout.Panel} does not unregister
- * the widget from the {@code Screen}; Screen lifecycle code remains responsible for widget
- * registration and removal.</p>
+ * the widget from the {@code Screen}. Screen lifecycle code must pair {@code addWidget(...)} with
+ * {@code removeWidget(...)} when dynamically unregistering an individual widget.</p>
  *
  * <p>Layout scaling and visual render transforms are not supported on this element or its owning
  * panels because they would separate the rendered widget from its native hitbox. The native
