@@ -99,4 +99,25 @@ class FrameworkElementLayoutTest {
 		assertThrows(IllegalArgumentException.class, () -> element.setMaxSize(10.0, 60.0));
 		assertThrows(IllegalArgumentException.class, () -> new FixedElement(1.0, 1.0).setMaxSize(10.0, 10.0).setMinSize(20.0, 5.0));
 	}
+
+	@Test
+	void scaledElementCombinesMarginsAndOuterSizeConstraintsDuringMeasureAndArrange() {
+		FixedElement element = new FixedElement(10.0, 5.0)
+				.setMargin(new Thickness(2.0, 3.0, 4.0, 5.0))
+				.setLayoutScale(2.0, 3.0)
+				.setMinSize(40.0, 35.0)
+				.setMaxSize(60.0, 50.0);
+
+		element.measure(new Size(200.0, 200.0));
+		element.arrange(new Rect(10.0, 20.0, 80.0, 60.0));
+
+		assertEquals(40.0, element.getDesiredSize().getWidth());
+		assertEquals(35.0, element.getDesiredSize().getHeight());
+		assertEquals(12.0, element.getBounds().getX());
+		assertEquals(23.0, element.getBounds().getY());
+		assertEquals(27.0, element.getBounds().getWidth());
+		assertEquals(14.0, element.getBounds().getHeight());
+		assertEquals(54.0, element.getActualWidth());
+		assertEquals(42.0, element.getActualHeight());
+	}
 }

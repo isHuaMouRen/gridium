@@ -121,6 +121,21 @@ class GridLayoutTest {
 	}
 
 	@Test
+	void stretchChildCollapsesToZeroSizeInAZeroSizedViewport() {
+		Grid grid = new Grid();
+		FixedElement child = new FixedElement(30.0, 20.0)
+				.setHorizontalAlignment(HorizontalAlignment.STRETCH)
+				.setVerticalAlignment(VerticalAlignment.STRETCH);
+		grid.add(child);
+
+		layout(grid, new Rect(7.0, 9.0, 0.0, 0.0));
+
+		assertEquals(30.0, child.getDesiredSize().getWidth());
+		assertEquals(20.0, child.getDesiredSize().getHeight());
+		assertBounds(child, new Rect(7.0, 9.0, 0.0, 0.0));
+	}
+
+	@Test
 	void marginsLargerThanTheAvailableAreaProduceZeroSizedContent() {
 		Grid grid = new Grid();
 		FixedElement child = new FixedElement(10.0, 5.0)

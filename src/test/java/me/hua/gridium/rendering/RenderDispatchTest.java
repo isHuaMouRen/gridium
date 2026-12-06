@@ -56,9 +56,28 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RenderDispatchTest {
+	@Test
+	void spriteAndTextureSourceRegionsRejectInvalidBoundsAndCoordinates() {
+		IllegalArgumentException sourceException = assertThrows(
+				IllegalArgumentException.class,
+				() -> new SpriteRectangle.SourceRegion(16, 16, 14, 0, 4, 4)
+		);
+		assertTrue(sourceException.getMessage().contains("contained within the sprite"));
+
+		assertThrows(
+				IllegalArgumentException.class,
+				() -> new TextureRectangle.UvRegion(0.0F, Float.POSITIVE_INFINITY, 0.0F, 1.0F)
+		);
+		assertThrows(
+				IllegalArgumentException.class,
+				() -> new TextureRectangle.PixelRegion(0.0F, 0.0F, 4, 4, 0, 16)
+		);
+	}
+
 	@Test
 	void layoutChangesTextureDestinationWithoutChangingUvRegion() {
 		TextureRectangle texture = new TextureRectangle(

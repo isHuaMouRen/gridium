@@ -7,6 +7,9 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -121,6 +124,34 @@ class StackPanelLayoutTest {
 		assertSize(panel.getDesiredSize(), new Size(10.0, 9.0));
 		assertBounds(zeroSized, new Rect(2.0, 3.0, 0.0, 0.0));
 		assertBounds(next, new Rect(2.0, 7.0, 10.0, 5.0));
+	}
+
+	@Test
+	void largeStackPreservesVisibleOrderAndMixedCrossAxisAlignment() {
+		StackPanel panel = new StackPanel().setSpacing(1.5);
+		List<FixedElement> children = new ArrayList<>();
+		for (int index = 0; index < 100; index++) {
+			FixedElement child = new FixedElement(2.0, 3.0);
+			if (index % 3 == 0) {
+				child.setVisible(false);
+			} else if (index == 1) {
+				child.setHorizontalAlignment(HorizontalAlignment.CENTER);
+			} else if (index == 2) {
+				child.setHorizontalAlignment(HorizontalAlignment.STRETCH);
+			}
+			children.add(child);
+			panel.add(child);
+		}
+
+		panel.measure(new Size(10.0, 1000.0));
+		panel.arrange(new Rect(0.0, 0.0, 10.0, 1000.0));
+
+		assertSize(panel.getDesiredSize(), new Size(2.0, 295.5));
+		assertBounds(children.get(0), Rect.EMPTY);
+		assertBounds(children.get(1), new Rect(4.0, 0.0, 2.0, 3.0));
+		assertBounds(children.get(2), new Rect(0.0, 4.5, 10.0, 3.0));
+		assertBounds(children.get(98), new Rect(0.0, 292.5, 2.0, 3.0));
+		assertBounds(children.get(99), Rect.EMPTY);
 	}
 
 	@Test
@@ -239,7 +270,11 @@ class StackPanelLayoutTest {
 		Grid grid = new Grid();
 		StackPanel stack = new StackPanel();
 		grid.add(stack);
-		assertThrows(IllegalArgumentException.class, () -> stack.add(grid));
+		IllegalArgumentException cycleException = assertThrows(
+				IllegalArgumentException.class,
+				() -> stack.add(grid)
+		);
+		assertTrue(cycleException.getMessage().contains("create a cycle"));
 
 		Grid otherGrid = new Grid();
 		StackPanel otherStack = new StackPanel();

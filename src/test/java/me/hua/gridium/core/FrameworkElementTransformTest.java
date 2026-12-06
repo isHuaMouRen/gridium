@@ -48,6 +48,23 @@ class FrameworkElementTransformTest {
 	}
 
 	@Test
+	void transformsAndOriginsRejectNonFiniteOrUnrepresentableValues() {
+		assertThrows(
+				IllegalArgumentException.class,
+				() -> new RenderTransform(Double.NaN, 0.0, 1.0, 1.0, 0.0)
+		);
+		assertThrows(
+				IllegalArgumentException.class,
+				() -> new RenderTransform(0.0, 0.0, 1.0, 1.0, (double) Float.MAX_VALUE * 2.0)
+		);
+
+		FixedElement element = new FixedElement(20.0, 10.0);
+		assertThrows(NullPointerException.class, () -> element.setRenderTransform(null));
+		assertThrows(IllegalArgumentException.class, () -> element.setRenderTransformOrigin(Double.NaN, 0.5));
+		assertThrows(IllegalArgumentException.class, () -> element.setRenderTransformOrigin(0.5, 1.1));
+	}
+
+	@Test
 	void renderTransformIsPoppedWhenElementRenderingThrows() {
 		ThrowingElement element = new ThrowingElement()
 				.setRenderTransform(new RenderTransform(1.0, 2.0, 1.0, 1.0, 15.0));

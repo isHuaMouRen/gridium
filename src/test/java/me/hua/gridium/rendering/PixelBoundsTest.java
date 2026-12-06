@@ -39,4 +39,16 @@ class PixelBoundsTest {
 		assertEquals(0, bounds.width());
 		assertEquals(0, bounds.height());
 	}
+
+	@Test
+	void adjacentLayoutBoundsRoundTheirSharedEdgeToTheSamePixel() {
+		PixelBounds left = PixelBounds.from(new Rect(0.2, 1.4, 10.3, 5.2));
+		PixelBounds right = PixelBounds.from(new Rect(10.5, 1.4, 7.2, 5.2));
+
+		assertEquals(left.right(), right.left());
+		assertEquals(left.width(), left.right() - left.left());
+		assertEquals(right.width(), right.right() - right.left());
+		assertEquals(left.top(), right.top());
+		assertEquals(left.bottom(), right.bottom());
+	}
 }
