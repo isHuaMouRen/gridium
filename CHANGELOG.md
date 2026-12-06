@@ -1,5 +1,11 @@
 # Change Logs
 
+## 1.0.1+26.2
+
+### Compatibility
+
+* Compatible with Minecraft version `26.2`
+
 ## 1.0.1+26.3
 
 ### Changes
