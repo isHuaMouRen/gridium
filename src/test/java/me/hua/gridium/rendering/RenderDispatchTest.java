@@ -6,10 +6,16 @@ import me.hua.gridium.controls.HorizontalLine;
 import me.hua.gridium.controls.GradientRectangle;
 import me.hua.gridium.controls.ItemDecorations;
 import me.hua.gridium.controls.ItemIcon;
+import me.hua.gridium.controls.MapImage;
+import me.hua.gridium.controls.BookPreview;
+import me.hua.gridium.controls.BannerPatternPreview;
+import me.hua.gridium.controls.SkinPreview;
+import me.hua.gridium.controls.ProfilerChart;
 import me.hua.gridium.controls.Rectangle;
 import me.hua.gridium.controls.RectangleOutline;
 import me.hua.gridium.controls.SpriteRectangle;
 import me.hua.gridium.controls.Text;
+import me.hua.gridium.controls.TextHighlight;
 import me.hua.gridium.controls.TextureRectangle;
 import me.hua.gridium.controls.VerticalLine;
 import me.hua.gridium.core.HorizontalAlignment;
@@ -21,12 +27,20 @@ import me.hua.gridium.core.VerticalAlignment;
 import me.hua.gridium.layout.Grid;
 import me.hua.gridium.testutil.RecordingGridRenderer;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.model.Model;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.object.banner.BannerFlagModel;
+import net.minecraft.client.model.object.book.BookModel;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.profiling.ResultField;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
@@ -352,6 +366,35 @@ class RenderDispatchTest {
 	}
 
 	@Test
+	void renderDispatchPreservesBackdropAndHighlightDrawingProperties() {
+		Text backdrop = new Text(
+				testFont(),
+				Component.literal("Gridium"),
+				96,
+				0xFFABCDEF
+		);
+		TextHighlight highlight = new TextHighlight(44.0, 12.0, true);
+		backdrop.arrange(new Rect(4.6, 7.4, 100.0, 13.0));
+		highlight.arrange(new Rect(20.4, 30.6, 44.0, 12.0));
+		RecordingGridRenderer recordingRenderer = new RecordingGridRenderer();
+
+		backdrop.render(recordingRenderer.renderer());
+		highlight.render(recordingRenderer.renderer());
+
+		assertEquals(2, recordingRenderer.calls().size());
+		assertEquals("renderWithBackdrop", recordingRenderer.calls().get(0).methodName());
+		assertSame(backdrop, recordingRenderer.calls().get(0).arguments()[0]);
+		assertEquals("Gridium", backdrop.getComponent().getString());
+		assertEquals(96, backdrop.getBackdropWidth());
+		assertEquals(0xFFABCDEF, backdrop.getColor());
+		assertEquals("render", recordingRenderer.calls().get(1).methodName());
+		assertSame(highlight, recordingRenderer.calls().get(1).arguments()[0]);
+		assertTrue(highlight.invertsText());
+		assertBounds(backdrop.getBounds(), new Rect(4.6, 7.4, 100.0, 13.0));
+		assertBounds(highlight.getBounds(), new Rect(20.4, 30.6, 44.0, 12.0));
+	}
+
+	@Test
 	void renderDispatchPreservesItemIconAndDecorationProperties() {
 		ItemIcon icon = new ItemIcon(ItemStack.EMPTY, 1234);
 		ItemDecorations decorations = new ItemDecorations(
@@ -410,6 +453,87 @@ class RenderDispatchTest {
 		assertEquals(new Quaternionf().rotateY(0.5F), preview.getRotation());
 		assertEquals(new Quaternionf().rotateX(0.25F), preview.getOverrideCameraAngle());
 		assertBounds(preview.getBounds(), new Rect(40.0, 50.0, 64.0, 48.0));
+	}
+
+	@Test
+	void renderDispatchPreservesPreviewAndChartPropertiesAndPixelBounds() {
+		ModelPart emptyPart = new ModelPart(List.of(), java.util.Map.of());
+		Model.Simple skinModel = new Model.Simple(emptyPart, texture -> null);
+		BookModel bookModel = new BookModel(BookModel.createBodyLayer().bakeRoot());
+		BannerFlagModel bannerModel = new BannerFlagModel(
+				BannerFlagModel.createFlagLayer(false).bakeRoot()
+		);
+
+		MapRenderState mapState = new MapRenderState();
+		mapState.texture = Identifier.fromNamespaceAndPath("gridium", "map");
+		MapImage map = new MapImage(mapState);
+
+		SkinPreview skin = new SkinPreview(
+				skinModel,
+				Identifier.fromNamespaceAndPath("gridium", "skin"),
+				72.0,
+				48.0,
+				24.0F,
+				0.25F,
+				-0.5F,
+				12.0F
+		);
+		BookPreview book = new BookPreview(
+				bookModel,
+				Identifier.fromNamespaceAndPath("gridium", "book"),
+				64.0,
+				40.0,
+				32.0F,
+				0.75F,
+				0.25F
+		);
+		BannerPatternPreview banner = new BannerPatternPreview(
+				bannerModel,
+				DyeColor.RED,
+				BannerPatternLayers.EMPTY,
+				56.0,
+				72.0
+		);
+		ProfilerChart chart = new ProfilerChart(
+				List.of(new ResultField("tick", 50.0, 50.0, 10)),
+				120.0,
+				60.0
+		);
+
+		map.arrange(new Rect(1.4, 2.6, 128.0, 128.0));
+		skin.arrange(new Rect(4.6, 7.4, 72.0, 48.0));
+		book.arrange(new Rect(10.6, 20.4, 64.0, 40.0));
+		banner.arrange(new Rect(30.6, 40.4, 56.0, 72.0));
+		chart.arrange(new Rect(50.6, 60.4, 120.0, 60.0));
+
+		RecordingGridRenderer recordingRenderer = new RecordingGridRenderer();
+		map.render(recordingRenderer.renderer());
+		skin.render(recordingRenderer.renderer());
+		book.render(recordingRenderer.renderer());
+		banner.render(recordingRenderer.renderer());
+		chart.render(recordingRenderer.renderer());
+
+		assertEquals(5, recordingRenderer.calls().size());
+		assertSame(map, recordingRenderer.calls().get(0).arguments()[0]);
+		assertSame(skin, recordingRenderer.calls().get(1).arguments()[0]);
+		assertSame(book, recordingRenderer.calls().get(2).arguments()[0]);
+		assertSame(banner, recordingRenderer.calls().get(3).arguments()[0]);
+		assertSame(chart, recordingRenderer.calls().get(4).arguments()[0]);
+		assertEquals(24.0F, skin.getScale());
+		assertEquals(0.25F, skin.getRotationX());
+		assertEquals(-0.5F, skin.getRotationY());
+		assertEquals(12.0F, skin.getPivotY());
+		assertEquals(32.0F, book.getScale());
+		assertEquals(0.75F, book.getOpen());
+		assertEquals(0.25F, book.getFlip());
+		assertSame(DyeColor.RED, banner.getBaseColor());
+		assertSame(BannerPatternLayers.EMPTY, banner.getPatterns());
+		assertEquals(1, chart.getChartData().size());
+		assertBounds(map.getBounds(), new Rect(1.4, 2.6, 128.0, 128.0));
+		assertBounds(skin.getBounds(), new Rect(4.6, 7.4, 72.0, 48.0));
+		assertBounds(book.getBounds(), new Rect(10.6, 20.4, 64.0, 40.0));
+		assertBounds(banner.getBounds(), new Rect(30.6, 40.4, 56.0, 72.0));
+		assertBounds(chart.getBounds(), new Rect(50.6, 60.4, 120.0, 60.0));
 	}
 
 	private static void assertBlitCall(BlitCall call, Object... expectedArguments) {

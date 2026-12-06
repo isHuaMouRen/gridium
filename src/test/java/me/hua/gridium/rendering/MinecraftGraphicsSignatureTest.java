@@ -132,16 +132,68 @@ class MinecraftGraphicsSignatureTest {
 				int.class,
 				int.class
 		);
+		assertMethod(
+				"blitSprite",
+				RenderPipeline.class,
+				net.minecraft.client.renderer.texture.TextureAtlasSprite.class,
+				int.class,
+				int.class,
+				int.class,
+				int.class,
+				int.class
+		);
+		assertMethod(
+				"blitSprite",
+				RenderPipeline.class,
+				Identifier.class,
+				int.class,
+				int.class,
+				int.class,
+				int.class,
+				float.class
+		);
 	}
 
 	@Test
 	void targetMinecraftSupportsGridiumItemEntityAndProfileOverloads() throws NoSuchMethodException {
+		assertMethod(
+				"centeredText",
+				Font.class,
+				String.class,
+				int.class,
+				int.class,
+				int.class
+		);
+		assertMethod(
+				"centeredText",
+				Font.class,
+				FormattedCharSequence.class,
+				int.class,
+				int.class,
+				int.class
+		);
+		assertMethod(
+				"centeredText",
+				Font.class,
+				Component.class,
+				int.class,
+				int.class,
+				int.class
+		);
 		assertMethod(
 				"horizontalLine",
 				int.class,
 				int.class,
 				int.class,
 				int.class
+		);
+		assertMethod(
+				"textHighlight",
+				int.class,
+				int.class,
+				int.class,
+				int.class,
+				boolean.class
 		);
 		assertMethod(
 				"verticalLine",
@@ -154,6 +206,38 @@ class MinecraftGraphicsSignatureTest {
 				"outline",
 				int.class,
 				int.class,
+				int.class,
+				int.class,
+				int.class
+		);
+		assertMethod(
+				"fill",
+				int.class,
+				int.class,
+				int.class,
+				int.class,
+				int.class
+		);
+		assertMethod(
+				"fill",
+				RenderPipeline.class,
+				int.class,
+				int.class,
+				int.class,
+				int.class,
+				int.class
+		);
+		assertMethod(
+				"item",
+				net.minecraft.world.item.ItemStack.class,
+				int.class,
+				int.class,
+				int.class
+		);
+		assertMethod(
+				"item",
+				net.minecraft.world.entity.LivingEntity.class,
+				net.minecraft.world.item.ItemStack.class,
 				int.class,
 				int.class,
 				int.class
