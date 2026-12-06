@@ -159,7 +159,7 @@ grid.add(new MinecraftWidget(button)
         .setHorizontalAlignment(HorizontalAlignment.CENTER));
 ```
 
-`MinecraftWidget` is only responsible for layout adaptation, and the content of the Widget is still controlled by the native Button. Since native hitboxes do not follow Gridium's visual transformations, `MinecraftWidget` does not support layout scaling and rendering transformations, nor does it automatically crop drawing or input areas. `addWidget(...)` is used to register input. Do not use `addRenderableWidget(...)` to register native drawing at the same time; the Gridium bridge is responsible for extracting and drawing the Widget.
+`MinecraftWidget` is only responsible for layout adaptation, and the content of the Widget is still controlled by the native Button. Since native hitboxes do not follow Gridium's visual transformations, neither a `MinecraftWidget` nor a panel containing one can use non-identity layout scaling or render transforms; Gridium rejects adding a native widget beneath a transformed panel. Layout does not automatically clip drawing or input areas. `addWidget(...)` is used to register input. Do not use `addRenderableWidget(...)` to register native drawing at the same time; the Gridium bridge is responsible for extracting and drawing the Widget.
 
 The responsibilities are deliberately separate:
 

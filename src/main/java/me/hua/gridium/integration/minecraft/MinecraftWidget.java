@@ -27,12 +27,13 @@ import java.util.Objects;
  * the widget from the {@code Screen}; Screen lifecycle code remains responsible for widget
  * registration and removal.</p>
  *
- * <p>Layout scaling and visual render transforms are not supported because they would separate the
- * rendered widget from its native hitbox. The native widget's hitbox follows the independently
- * rounded edges of the arranged {@link Rect}, and may extend beyond a panel or the screen viewport;
- * Gridium does not clip widget drawing or input. Use a native widget only inside an area you intend
- * to expose for input. Hiding the element also disables native input, while preserving the native
- * widget's focus; showing it again makes it interactive with that focus state intact.</p>
+ * <p>Layout scaling and visual render transforms are not supported on this element or its owning
+ * panels because they would separate the rendered widget from its native hitbox. The native
+ * widget's hitbox follows the independently rounded edges of the arranged {@link Rect}, and may
+ * extend beyond a panel or the screen viewport; Gridium does not clip widget drawing or input. Use
+ * a native widget only inside an area you intend to expose for input. Hiding the element also
+ * disables native input, while preserving the native widget's focus; showing it again makes it
+ * interactive with that focus state intact.</p>
  */
 public class MinecraftWidget extends FrameworkElement<MinecraftWidget> {
 	private final AbstractWidget widget;

@@ -159,7 +159,7 @@ grid.add(new MinecraftWidget(button)
         .setHorizontalAlignment(HorizontalAlignment.CENTER));
 ```
 
-`MinecraftWidget` 只负责布局适配，Widget 的内容仍由原生 Button 控制。由于原生 hitbox 不跟随 Gridium 的视觉变换， `MinecraftWidget` 不支持布局缩放和渲染变换，也不会自动裁剪绘制或输入区域。 `addWidget(...)` 用于注册输入，不要用 `addRenderableWidget(...)` 同时注册原生绘制；由 Gridium 桥接负责提取并绘制该 Widget。
+`MinecraftWidget` 只负责布局适配，Widget 的内容仍由原生 Button 控制。由于原生 hitbox 不跟随 Gridium 的视觉变换，`MinecraftWidget` 和包含它的布局面板都不能设置非恒等布局缩放或渲染变换；框架会拒绝在已变换的面板下添加原生 Widget。布局也不会自动裁剪绘制或输入区域。`addWidget(...)` 用于注册输入，不要用 `addRenderableWidget(...)` 同时注册原生绘制；由 Gridium 桥接负责提取并绘制该 Widget。
 
 三者职责明确分开：
 

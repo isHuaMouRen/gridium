@@ -1,12 +1,13 @@
 package me.hua.gridium.integration.minecraft;
 
+import me.hua.gridium.controls.Rectangle;
+import me.hua.gridium.core.FrameworkElement;
 import me.hua.gridium.core.HorizontalAlignment;
 import me.hua.gridium.core.Rect;
 import me.hua.gridium.core.RenderTransform;
 import me.hua.gridium.core.Size;
 import me.hua.gridium.core.Thickness;
 import me.hua.gridium.core.VerticalAlignment;
-import me.hua.gridium.controls.Rectangle;
 import me.hua.gridium.layout.Grid;
 import me.hua.gridium.layout.StackPanel;
 import net.minecraft.client.gui.Font;
@@ -193,6 +194,58 @@ class MinecraftWidgetTest {
 		);
 
 		assertTrue(exception.getMessage().contains("native input"));
+	}
+
+	@Test
+	void nativeWidgetTransformRestrictionsApplyThroughFrameworkElementApi() {
+		Button widget = Button.builder(Component.literal("Test"), button -> {
+		}).size(80, 20).build();
+		FrameworkElement<?> element = new MinecraftWidget(widget);
+
+		assertThrows(IllegalStateException.class, () -> element.setLayoutScale(2.0, 1.0));
+		assertThrows(
+				IllegalStateException.class,
+				() -> element.setRenderTransform(new RenderTransform(1.0, 0.0, 1.0, 1.0, 0.0))
+		);
+		assertSame(element, element.setLayoutScale(1.0, 1.0));
+		assertSame(element, element.setRenderTransform(RenderTransform.IDENTITY));
+		assertSame(element, element.setRenderTransformOrigin(0.5, 0.5));
+	}
+
+	@Test
+	void panelsCannotTransformNativeWidgetDescendantsThroughInheritedApi() {
+		Grid grid = new Grid();
+		grid.add(new MinecraftWidget(Button.builder(Component.literal("Test"), button -> {
+		}).size(80, 20).build()));
+		FrameworkElement<?> element = grid;
+
+		assertThrows(IllegalStateException.class, () -> element.setLayoutScale(2.0, 1.0));
+		assertThrows(IllegalStateException.class, () -> element.setLayoutScale(1.0, 2.0));
+		assertThrows(
+				IllegalStateException.class,
+				() -> element.setRenderTransform(new RenderTransform(0.0, 0.0, 2.0, 2.0, 0.0))
+		);
+		assertEquals(1.0, grid.getLayoutScaleX());
+		assertEquals(1.0, grid.getLayoutScaleY());
+		assertEquals(RenderTransform.IDENTITY, grid.getRenderTransform());
+	}
+
+	@Test
+	void transformedPanelRejectsDirectAndNestedNativeWidgetInsertion() {
+		Grid scaledPanel = new Grid().setLayoutScale(2.0, 1.0);
+		assertThrows(
+				IllegalArgumentException.class,
+				() -> scaledPanel.add(new MinecraftWidget(Button.builder(Component.literal("Direct"), button -> {
+				}).size(80, 20).build()))
+		);
+
+		Grid transformedAncestor = new Grid().setRenderTransform(
+				new RenderTransform(4.0, 0.0, 1.0, 1.0, 0.0)
+		);
+		Grid nestedPanel = new Grid();
+		nestedPanel.add(new MinecraftWidget(Button.builder(Component.literal("Nested"), button -> {
+		}).size(80, 20).build()));
+		assertThrows(IllegalArgumentException.class, () -> transformedAncestor.add(nestedPanel));
 	}
 
 	@Test
