@@ -20,7 +20,9 @@ import java.util.Objects;
  * <p>An element may belong to only one panel at a time. Use {@link #remove(UIElement)} or
  * {@link #clear()} before attaching it elsewhere. Containers do not automatically compress or clip
  * overflowing children. An element retains its desired size unless an alignment or stack axis
- * explicitly changes the arranged size.</p>
+ * explicitly changes the arranged size. Removing or clearing layout elements does not unregister
+ * native Minecraft Widgets from a host {@code Screen}; widget registration remains owned by the
+ * Screen lifecycle.</p>
  */
 public abstract class Panel<T extends Panel<T>> extends FrameworkElement<T> {
 	private final List<UIElement> children = new ArrayList<>();
