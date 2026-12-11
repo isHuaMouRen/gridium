@@ -1,6 +1,6 @@
 # Gridium 编写指南
 
-本文以 Minecraft 26.3 和 Gridium 1.0.0 为例，提供一个完整的 `Screen` 编写示例，并说明布局、生命周期和原生 Widget 桥接。Gridium 不取代 Minecraft 绘制 API：元素构造器描述内容，布局属性描述元素如何排列。
+本文以 Minecraft 26.4 和 Gridium 1.0.1 为例，提供一个完整的 `Screen` 编写示例，并说明布局、生命周期和原生 Widget 桥接。Gridium 不取代 Minecraft 绘制 API：元素构造器描述内容，布局属性描述元素如何排列。
 
 ## 添加依赖
 
@@ -22,7 +22,7 @@ dependencies {
 }
 ```
 
-将 `<version>` 替换为目标 Gridium 版本。当前项目以 Minecraft `~26.3` 、Fabric Loader `>=0.20.1` 和 Java `>=25` 为目标；Fabric API 为必需依赖。
+将 `<version>` 替换为目标 Gridium 版本。当前项目以 Minecraft `~26.4` 、Fabric Loader `>=0.20.1` 和 Java `>=25` 为目标；Fabric API 为必需依赖。
 
 ## 完整 Screen 示例
 
@@ -77,14 +77,9 @@ public final class GridiumExampleScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float partialTick
-    ) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        grid.draw(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        grid.draw(graphics, graphics.mouseX(), graphics.mouseY());
     }
 }
 ```

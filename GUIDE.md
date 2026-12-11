@@ -1,6 +1,6 @@
 # Gridium Writing Guide
 
-Using Minecraft 26.3 and Gridium 1.0.0 as examples, this article provides a complete demonstration of how to implement a `Screen` , covering layout, lifecycle, and the bridging of native widgets. Gridium does not replace Minecraft’s native rendering API; instead, element constructors define the content, while layout properties dictate how those elements are arranged.
+Using Minecraft 26.4 and Gridium 1.0.1 as examples, this article provides a complete demonstration of how to implement a `Screen` , covering layout, lifecycle, and the bridging of native widgets. Gridium does not replace Minecraft’s native rendering API; instead, element constructors define the content, while layout properties dictate how those elements are arranged.
 
 ## Add dependencies
 
@@ -22,7 +22,7 @@ dependencies {
 }
 ```
 
-Replace `<version>` with the target Gridium version. The current project targets Minecraft `~26.3` , Fabric Loader `>=0.20.1` , and Java `>=25` ; Fabric API is a required dependency.
+Replace `<version>` with the target Gridium version. The current project targets Minecraft `~26.4` , Fabric Loader `>=0.20.1` , and Java `>=25` ; Fabric API is a required dependency.
 
 ## Complete Screen Example
 
@@ -77,14 +77,9 @@ public final class GridiumExampleScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(
-            GuiGraphicsExtractor graphics,
-            int mouseX,
-            int mouseY,
-            float partialTick
-    ) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        grid.draw(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
+        grid.draw(graphics, graphics.mouseX(), graphics.mouseY());
     }
 }
 ```
