@@ -1,6 +1,5 @@
 package me.hua.gridium.rendering;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import me.hua.gridium.controls.BookPreview;
@@ -26,6 +25,7 @@ import me.hua.gridium.core.RenderTransform;
 import me.hua.gridium.integration.minecraft.MinecraftWidget;
 import me.hua.gridium.core.HorizontalAlignment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -86,7 +86,7 @@ public class MinecraftGridRenderer implements GridRenderer {
 
 			@Override
 			public void blit(
-					RenderPipeline renderPipeline,
+					GuiPipeline renderPipeline,
 					Identifier texture,
 					int x,
 					int y,
@@ -278,7 +278,7 @@ public class MinecraftGridRenderer implements GridRenderer {
 
 	@Override
 	public void render(MinecraftWidget widget) {
-		widget.getWidget().extractRenderState(graphics, mouseX, mouseY, partialTick);
+		widget.getWidget().extractRenderState(graphics);
 	}
 
 	@Override
@@ -381,7 +381,7 @@ public class MinecraftGridRenderer implements GridRenderer {
 		int top = bounds.top();
 		int right = bounds.right();
 		int bottom = bounds.bottom();
-		RenderPipeline renderPipeline = rectangle.getRenderPipeline();
+		GuiPipeline renderPipeline = rectangle.getRenderPipeline();
 		TextureSetup textureSetup = rectangle.getTextureSetup();
 		if (textureSetup != null) {
 			graphics.fill(

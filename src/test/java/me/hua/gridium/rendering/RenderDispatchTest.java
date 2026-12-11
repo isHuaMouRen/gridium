@@ -1,6 +1,5 @@
 package me.hua.gridium.rendering;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import me.hua.gridium.controls.EntityPreview;
 import me.hua.gridium.controls.HorizontalLine;
 import me.hua.gridium.controls.GradientRectangle;
@@ -31,7 +30,7 @@ import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.object.banner.BannerFlagModel;
 import net.minecraft.client.model.object.book.BookModel;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.network.chat.Component;
@@ -138,7 +137,7 @@ class RenderDispatchTest {
 
 	@Test
 	void textureRectangleRendererDispatchesPixelSourceRegionColorAndPipeline() {
-		RenderPipeline pipeline = RenderPipelines.GUI_TEXTURED;
+		GuiPipeline pipeline = GuiPipeline.TEXTURED;
 		Identifier textureId = Identifier.fromNamespaceAndPath("gridium", "pixel-test");
 		TextureRectangle texture = new TextureRectangle(
 				pipeline,
@@ -231,7 +230,7 @@ class RenderDispatchTest {
 	@Test
 	void layoutPreservesSpriteSourceRegionColorAndFinalPixelBounds() {
 		SpriteRectangle sprite = new SpriteRectangle(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				Identifier.fromNamespaceAndPath("gridium", "layout-preserved"),
 				31.0,
 				19.0,
@@ -263,7 +262,7 @@ class RenderDispatchTest {
 				new SpriteRectangle.SourceRegion(128, 96, 7, 11, 13, 17),
 				sprite.getSourceRegion()
 		);
-		assertSame(RenderPipelines.GUI_TEXTURED, sprite.getRenderPipeline());
+		assertSame(GuiPipeline.TEXTURED, sprite.getRenderPipeline());
 	}
 
 	@Test
@@ -291,7 +290,7 @@ class RenderDispatchTest {
 		HorizontalLine horizontalLine = new HorizontalLine(0.0, color);
 		VerticalLine verticalLine = new VerticalLine(0.0, color);
 		SpriteRectangle sprite = new SpriteRectangle(
-				RenderPipelines.GUI_TEXTURED,
+				GuiPipeline.TEXTURED,
 				Identifier.fromNamespaceAndPath("gridium", "sprite-boundary"),
 				4.0,
 				4.0,

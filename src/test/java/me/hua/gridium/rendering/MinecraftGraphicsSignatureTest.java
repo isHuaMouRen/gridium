@@ -1,10 +1,10 @@
 package me.hua.gridium.rendering;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -58,7 +58,7 @@ class MinecraftGraphicsSignatureTest {
 		);
 		assertMethod(
 				"fill",
-				RenderPipeline.class,
+				GuiPipeline.class,
 				TextureSetup.class,
 				int.class,
 				int.class,
@@ -105,7 +105,7 @@ class MinecraftGraphicsSignatureTest {
 		);
 		assertMethod(
 				"blit",
-				RenderPipeline.class,
+				GuiPipeline.class,
 				Identifier.class,
 				int.class,
 				int.class,
@@ -121,7 +121,7 @@ class MinecraftGraphicsSignatureTest {
 		);
 		assertMethod(
 				"blitSprite",
-				RenderPipeline.class,
+				GuiPipeline.class,
 				Identifier.class,
 				int.class,
 				int.class,
@@ -134,7 +134,7 @@ class MinecraftGraphicsSignatureTest {
 		);
 		assertMethod(
 				"blitSprite",
-				RenderPipeline.class,
+				GuiPipeline.class,
 				net.minecraft.client.renderer.texture.TextureAtlasSprite.class,
 				int.class,
 				int.class,
@@ -144,7 +144,7 @@ class MinecraftGraphicsSignatureTest {
 		);
 		assertMethod(
 				"blitSprite",
-				RenderPipeline.class,
+				GuiPipeline.class,
 				Identifier.class,
 				int.class,
 				int.class,
@@ -220,7 +220,7 @@ class MinecraftGraphicsSignatureTest {
 		);
 		assertMethod(
 				"fill",
-				RenderPipeline.class,
+				GuiPipeline.class,
 				int.class,
 				int.class,
 				int.class,
@@ -329,6 +329,6 @@ class MinecraftGraphicsSignatureTest {
 
 	private static void assertMethod(String name, Class<?>... parameterTypes) throws NoSuchMethodException {
 		Method method = GuiGraphicsExtractor.class.getDeclaredMethod(name, parameterTypes);
-		assertNotNull(method, "Missing Minecraft 26.3 GuiGraphicsExtractor method: " + name);
+		assertNotNull(method, "Missing Minecraft 26.4 GuiGraphicsExtractor method: " + name);
 	}
 }

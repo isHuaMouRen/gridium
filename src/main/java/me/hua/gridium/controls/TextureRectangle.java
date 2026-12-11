@@ -1,11 +1,11 @@
 package me.hua.gridium.controls;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import me.hua.gridium.core.FrameworkElement;
 import me.hua.gridium.core.Size;
 import me.hua.gridium.rendering.GridRenderer;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
@@ -18,7 +18,7 @@ public class TextureRectangle extends FrameworkElement<TextureRectangle> {
 	private final double width;
 	private final double height;
 	private final @Nullable UvRegion uvRegion;
-	private final @Nullable RenderPipeline renderPipeline;
+	private final @Nullable GuiPipeline renderPipeline;
 	private final @Nullable PixelRegion pixelRegion;
 	private final int color;
 
@@ -52,7 +52,7 @@ public class TextureRectangle extends FrameworkElement<TextureRectangle> {
 	}
 
 	public TextureRectangle(
-			RenderPipeline renderPipeline,
+			GuiPipeline renderPipeline,
 			Identifier texture,
 			double width,
 			double height,
@@ -79,7 +79,7 @@ public class TextureRectangle extends FrameworkElement<TextureRectangle> {
 	}
 
 	public TextureRectangle(
-			RenderPipeline renderPipeline,
+			GuiPipeline renderPipeline,
 			Identifier texture,
 			double width,
 			double height,
@@ -150,7 +150,7 @@ public class TextureRectangle extends FrameworkElement<TextureRectangle> {
 		return uvRegion;
 	}
 
-	public @Nullable RenderPipeline getRenderPipeline() {
+	public @Nullable GuiPipeline getRenderPipeline() {
 		return renderPipeline;
 	}
 

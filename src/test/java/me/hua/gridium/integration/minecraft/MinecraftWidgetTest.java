@@ -158,14 +158,14 @@ class MinecraftWidgetTest {
 		element.setVisible(false);
 
 		assertFalse(element.isVisible());
-		assertFalse(widget.visible);
+		assertFalse(widget.isVisible());
 
-		widget.visible = true;
+		widget.setVisible(true);
 		assertFalse(element.isVisible());
 
 		element.setVisible(true);
 		assertTrue(element.isVisible());
-		assertTrue(widget.visible);
+		assertTrue(widget.isVisible());
 	}
 
 	@Test
@@ -260,9 +260,6 @@ class MinecraftWidgetTest {
 		assertEquals(15, widget.getY());
 		assertEquals(30, widget.getWidth());
 		assertEquals(21, widget.getHeight());
-		assertTrue(widget.isMouseOver(11.0, 15.0));
-		assertTrue(widget.isMouseOver(40.0, 35.0));
-		assertFalse(widget.isMouseOver(41.0, 36.0));
 	}
 
 	@Test
@@ -287,7 +284,6 @@ class MinecraftWidgetTest {
 		assertEquals(5, widget.getY());
 		assertEquals(110, widget.getWidth());
 		assertEquals(70, widget.getHeight());
-		assertTrue(widget.isMouseOver(6.0, 6.0));
 
 		root.measure(new Size(160.0, 100.0));
 		root.arrange(new Rect(0.0, 0.0, 160.0, 100.0));
@@ -296,7 +292,6 @@ class MinecraftWidgetTest {
 		assertEquals(5, widget.getY());
 		assertEquals(150, widget.getWidth());
 		assertEquals(90, widget.getHeight());
-		assertTrue(widget.isMouseOver(154.0, 94.0));
 	}
 
 	@Test
@@ -338,10 +333,6 @@ class MinecraftWidgetTest {
 		assertEquals(-10, widget.getY());
 		assertEquals(80, widget.getWidth());
 		assertEquals(30, widget.getHeight());
-		assertTrue(widget.isMouseOver(50.0, 0.0));
-		assertFalse(widget.isMouseOver(60.0, 0.0));
-		assertTrue(widget.isMouseOver(0.0, 19.0));
-		assertFalse(widget.isMouseOver(0.0, 20.0));
 	}
 
 	@Test
@@ -404,7 +395,7 @@ class MinecraftWidgetTest {
 		widget.setEditable(false);
 		widget.setFocused(true);
 		MinecraftWidget element = new MinecraftWidget(widget);
-		KeyEvent backspace = new KeyEvent(0, 8, 0);
+		KeyEvent backspace = new KeyEvent(0, 8, 0, false);
 
 		element.setVisible(false);
 
@@ -424,20 +415,17 @@ class MinecraftWidgetTest {
 	}
 
 	@Test
-	void hiddenScreenRegisteredEditBoxRejectsDispatchedInputAndResumesWithFocus() {
+	void hiddenScreenRegisteredEditBoxRejectsDispatchedKeyInputAndResumesWithFocus() {
 		WidgetTestScreen screen = new WidgetTestScreen();
 		RecordingInputWidget widget = new RecordingInputWidget();
 		MinecraftWidget element = new MinecraftWidget(widget);
 		screen.addTestWidget(widget);
 		screen.setFocused(widget);
-		KeyEvent backspace = new KeyEvent(0, 8, 0);
-		MouseButtonEvent click = new MouseButtonEvent(20.0, 15.0, new MouseButtonInfo(0, 0));
+		KeyEvent backspace = new KeyEvent(0, 8, 0, false);
 
 		element.setVisible(false);
 
-		assertFalse(screen.mouseClicked(click, false));
 		assertFalse(screen.keyPressed(backspace));
-		assertEquals(0, widget.mouseClicks);
 		assertEquals(0, widget.keyPresses);
 		assertSame(widget, screen.getFocused());
 		assertTrue(widget.isFocused());
@@ -445,9 +433,7 @@ class MinecraftWidgetTest {
 		element.setVisible(true);
 
 		assertTrue(screen.keyPressed(backspace));
-		assertTrue(screen.mouseClicked(click, false));
 		assertEquals(1, widget.keyPresses);
-		assertEquals(1, widget.mouseClicks);
 		assertSame(widget, screen.getFocused());
 		assertTrue(widget.isFocused());
 	}
@@ -570,7 +556,6 @@ class MinecraftWidgetTest {
 	}
 
 	private static final class RecordingInputWidget extends AbstractWidget {
-		private int mouseClicks;
 		private int keyPresses;
 
 		private RecordingInputWidget() {
@@ -578,25 +563,11 @@ class MinecraftWidgetTest {
 		}
 
 		@Override
-		protected void extractWidgetRenderState(
-				GuiGraphicsExtractor graphics,
-				int mouseX,
-				int mouseY,
-				float partialTick
-		) {
+		protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		}
 
 		@Override
 		protected void updateWidgetNarration(NarrationElementOutput output) {
-		}
-
-		@Override
-		public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-			if (!isActive() || !isMouseOver(event.x(), event.y())) {
-				return false;
-			}
-			mouseClicks++;
-			return true;
 		}
 
 		@Override

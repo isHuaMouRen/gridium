@@ -1,9 +1,9 @@
 package me.hua.gridium.controls;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import me.hua.gridium.core.FrameworkElement;
 import me.hua.gridium.core.Size;
 import me.hua.gridium.rendering.GridRenderer;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Objects;
 
 public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
-	private final RenderPipeline renderPipeline;
+	private final GuiPipeline renderPipeline;
 	private final @Nullable Identifier spriteId;
 	private final @Nullable TextureAtlasSprite sprite;
 	private final double width;
@@ -20,12 +20,12 @@ public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
 	private final @Nullable Float alpha;
 	private final @Nullable SourceRegion sourceRegion;
 
-	public SpriteRectangle(RenderPipeline renderPipeline, Identifier spriteId, double width, double height) {
+	public SpriteRectangle(GuiPipeline renderPipeline, Identifier spriteId, double width, double height) {
 		this(renderPipeline, spriteId, width, height, -1, null, null);
 	}
 
 	public SpriteRectangle(
-			RenderPipeline renderPipeline,
+			GuiPipeline renderPipeline,
 			Identifier spriteId,
 			double width,
 			double height,
@@ -35,7 +35,7 @@ public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
 	}
 
 	public SpriteRectangle(
-			RenderPipeline renderPipeline,
+			GuiPipeline renderPipeline,
 			Identifier spriteId,
 			double width,
 			double height,
@@ -45,7 +45,7 @@ public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
 	}
 
 	public SpriteRectangle(
-			RenderPipeline renderPipeline,
+			GuiPipeline renderPipeline,
 			Identifier spriteId,
 			double width,
 			double height,
@@ -68,7 +68,7 @@ public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
 	}
 
 	public SpriteRectangle(
-			RenderPipeline renderPipeline,
+			GuiPipeline renderPipeline,
 			Identifier spriteId,
 			double width,
 			double height,
@@ -92,7 +92,7 @@ public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
 	}
 
 	public SpriteRectangle(
-			RenderPipeline renderPipeline,
+			GuiPipeline renderPipeline,
 			TextureAtlasSprite sprite,
 			double width,
 			double height
@@ -101,7 +101,7 @@ public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
 	}
 
 	public SpriteRectangle(
-			RenderPipeline renderPipeline,
+			GuiPipeline renderPipeline,
 			TextureAtlasSprite sprite,
 			double width,
 			double height,
@@ -119,7 +119,7 @@ public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
 	}
 
 	private SpriteRectangle(
-			RenderPipeline renderPipeline,
+			GuiPipeline renderPipeline,
 			Identifier spriteId,
 			double width,
 			double height,
@@ -138,7 +138,7 @@ public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
 		this.sourceRegion = sourceRegion;
 	}
 
-	public RenderPipeline getRenderPipeline() {
+	public GuiPipeline getRenderPipeline() {
 		return renderPipeline;
 	}
 

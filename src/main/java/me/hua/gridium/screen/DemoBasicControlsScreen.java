@@ -17,9 +17,9 @@ import me.hua.gridium.integration.minecraft.MinecraftWidget;
 import me.hua.gridium.layout.Grid;
 import me.hua.gridium.layout.StackPanel;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -83,7 +83,7 @@ public class DemoBasicControlsScreen extends Screen {
 
 				.add(sectionTitle("TextureRectangle - Source"))
 				.add(new TextureRectangle(
-						RenderPipelines.GUI_TEXTURED,
+						GuiPipeline.TEXTURED,
 						Gridium.id("icon.png"),
 						24, 24,
 						0, 0,
@@ -102,7 +102,7 @@ public class DemoBasicControlsScreen extends Screen {
 		rightColumn
 				.add(sectionTitle("SpriteRectangle"))
 				.add(new SpriteRectangle(
-						RenderPipelines.GUI_TEXTURED,
+						GuiPipeline.TEXTURED,
 						Identifier.fromNamespaceAndPath("minecraft", "widget/button"),
 						80, 20
 				))
@@ -124,9 +124,9 @@ public class DemoBasicControlsScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-		grid.draw(graphics, mouseX, mouseY, partialTick);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		grid.draw(graphics, graphics.mouseX(), graphics.mouseY());
 	}
 
 	@Override

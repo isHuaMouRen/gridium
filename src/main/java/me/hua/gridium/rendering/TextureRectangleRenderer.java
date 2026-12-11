@@ -1,9 +1,9 @@
 package me.hua.gridium.rendering;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import me.hua.gridium.controls.TextureRectangle;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 import java.util.Objects;
@@ -100,7 +100,7 @@ final class TextureRectangleRenderer {
 		);
 
 		void blit(
-				RenderPipeline renderPipeline,
+				GuiPipeline renderPipeline,
 				Identifier texture,
 				int x,
 				int y,

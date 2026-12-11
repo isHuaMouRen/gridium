@@ -101,15 +101,26 @@ public final class GridTooltip {
 	public void show(GuiGraphicsExtractor graphics, int x, int y) {
 		Objects.requireNonNull(graphics, "graphics");
 		switch (contentType) {
-			case COMPONENTS -> graphics.setTooltipForNextFrame(
-					font,
-					components,
-					image,
-					x,
-					y,
-					style,
-					extraSpaceAfterFirstLine
-			);
+			case COMPONENTS -> {
+				if (extraSpaceAfterFirstLine) {
+					List<FormattedCharSequence> lines = components.stream()
+							.flatMap(component -> font.split(component, Math.min(200, graphics.guiWidth())).stream())
+							.toList();
+					graphics.setTooltipForNextFrame(
+							font,
+							lines,
+							image,
+							positioner,
+							x,
+							y,
+							replaceExisting,
+							style,
+							1
+					);
+				} else {
+					graphics.setTooltipForNextFrame(font, components, image, x, y, style);
+				}
+			}
 			case FORMATTED_LINES -> graphics.setTooltipForNextFrame(
 					font,
 					formattedLines,

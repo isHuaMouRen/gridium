@@ -10,8 +10,8 @@ import me.hua.gridium.layout.Grid;
 import me.hua.gridium.layout.StackPanel;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 
 public class DemoScreen extends Screen {
@@ -29,7 +29,7 @@ public class DemoScreen extends Screen {
 		//GRID START
 		grid
 				.add(new TextureRectangle(
-						RenderPipelines.GUI_TEXTURED,
+						GuiPipeline.TEXTURED,
 						Gridium.id("icon.png"),
 						24, 24,
 						0, 0,
@@ -89,9 +89,9 @@ public class DemoScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-		grid.draw(graphics, mouseX, mouseY);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		grid.draw(graphics, graphics.mouseX(), graphics.mouseY());
 	}
 
 	@Override

@@ -42,7 +42,7 @@ public class MinecraftWidget extends FrameworkElement<MinecraftWidget> {
 
 	public MinecraftWidget(AbstractWidget widget) {
 		this.widget = Objects.requireNonNull(widget, "widget");
-		super.setVisible(widget.visible);
+		super.setVisible(widget.isVisible());
 	}
 
 	public AbstractWidget getWidget() {
@@ -72,13 +72,13 @@ public class MinecraftWidget extends FrameworkElement<MinecraftWidget> {
 
 	@Override
 	public boolean isVisible() {
-		return super.isVisible() && widget.visible;
+		return super.isVisible() && widget.isVisible();
 	}
 
 	@Override
 	public void setVisible(boolean visible) {
 		super.setVisible(visible);
-		widget.visible = visible;
+		widget.setVisible(visible);
 	}
 
 	@Override

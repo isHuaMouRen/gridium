@@ -1,9 +1,9 @@
 package me.hua.gridium.controls;
 
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import me.hua.gridium.core.FrameworkElement;
 import me.hua.gridium.core.Size;
 import me.hua.gridium.rendering.GridRenderer;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
 import org.jspecify.annotations.Nullable;
 
@@ -13,18 +13,18 @@ public class Rectangle extends FrameworkElement<Rectangle> {
 	private final double width;
 	private final double height;
 	private final @Nullable Integer color;
-	private final @Nullable RenderPipeline renderPipeline;
+	private final @Nullable GuiPipeline renderPipeline;
 	private final @Nullable TextureSetup textureSetup;
 
 	public Rectangle(double width, double height, int color) {
 		this(width, height, color, null, null);
 	}
 
-	public Rectangle(RenderPipeline renderPipeline, double width, double height, int color) {
+	public Rectangle(GuiPipeline renderPipeline, double width, double height, int color) {
 		this(width, height, color, Objects.requireNonNull(renderPipeline, "renderPipeline"), null);
 	}
 
-	public Rectangle(RenderPipeline renderPipeline, TextureSetup textureSetup, double width, double height) {
+	public Rectangle(GuiPipeline renderPipeline, TextureSetup textureSetup, double width, double height) {
 		this(
 				width,
 				height,
@@ -38,7 +38,7 @@ public class Rectangle extends FrameworkElement<Rectangle> {
 			double width,
 			double height,
 			@Nullable Integer color,
-			@Nullable RenderPipeline renderPipeline,
+			@Nullable GuiPipeline renderPipeline,
 			@Nullable TextureSetup textureSetup
 	) {
 		Size size = new Size(width, height);
@@ -53,7 +53,7 @@ public class Rectangle extends FrameworkElement<Rectangle> {
 		return color;
 	}
 
-	public @Nullable RenderPipeline getRenderPipeline() {
+	public @Nullable GuiPipeline getRenderPipeline() {
 		return renderPipeline;
 	}
 
