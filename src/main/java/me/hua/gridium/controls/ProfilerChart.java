@@ -9,16 +9,42 @@ import java.util.List;
 import java.util.Objects;
 
 public class ProfilerChart extends FrameworkElement<ProfilerChart> {
-	private final List<ResultField> chartData;
-	private final Size viewportSize;
+	private List<ResultField> chartData;
+	private double width;
+	private double height;
 
 	public ProfilerChart(List<ResultField> chartData, double width, double height) {
 		this.chartData = List.copyOf(Objects.requireNonNull(chartData, "chartData"));
-		this.viewportSize = new Size(width, height);
+		Size viewportSize = new Size(width, height);
+		this.width = viewportSize.getWidth();
+		this.height = viewportSize.getHeight();
 	}
 
 	public List<ResultField> getChartData() {
 		return chartData;
+	}
+
+	public ProfilerChart setChartData(List<ResultField> chartData) {
+		this.chartData = List.copyOf(Objects.requireNonNull(chartData, "chartData"));
+		return this;
+	}
+
+	public double getWidth() {
+		return width;
+	}
+
+	public ProfilerChart setWidth(double width) {
+		this.width = new Size(width, height).getWidth();
+		return this;
+	}
+
+	public double getHeight() {
+		return height;
+	}
+
+	public ProfilerChart setHeight(double height) {
+		this.height = new Size(width, height).getHeight();
+		return this;
 	}
 
 	@Override
@@ -28,7 +54,7 @@ public class ProfilerChart extends FrameworkElement<ProfilerChart> {
 
 	@Override
 	protected Size measureContent(Size availableSize) {
-		return viewportSize;
+		return new Size(width, height);
 	}
 
 	@Override

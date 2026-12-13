@@ -5,9 +5,9 @@ import me.hua.gridium.core.Size;
 import me.hua.gridium.rendering.GridRenderer;
 
 public class RectangleOutline extends FrameworkElement<RectangleOutline> {
-	private final double width;
-	private final double height;
-	private final int color;
+	private double width;
+	private double height;
+	private int color;
 
 	public RectangleOutline(double width, double height, int color) {
 		Size size = new Size(width, height);
@@ -16,8 +16,31 @@ public class RectangleOutline extends FrameworkElement<RectangleOutline> {
 		this.color = color;
 	}
 
+	public double getWidth() {
+		return width;
+	}
+
+	public RectangleOutline setWidth(double width) {
+		this.width = new Size(width, height).getWidth();
+		return this;
+	}
+
+	public double getHeight() {
+		return height;
+	}
+
+	public RectangleOutline setHeight(double height) {
+		this.height = new Size(width, height).getHeight();
+		return this;
+	}
+
 	public int getColor() {
 		return color;
+	}
+
+	public RectangleOutline setColor(int color) {
+		this.color = color;
+		return this;
 	}
 
 	@Override

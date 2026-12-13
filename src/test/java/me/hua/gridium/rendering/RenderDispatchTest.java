@@ -60,6 +60,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RenderDispatchTest {
 	@Test
+	void textContentCanBeUpdatedWithoutChangingItsConstructionMode() {
+		Text text = new Text(testFont(), "Loading", 0xFFFFFFFF);
+
+		text.setString("Almost done")
+				.setColor(0xFF00FF00)
+				.setDrawShadow(false);
+
+		assertEquals("Almost done", text.getString());
+		assertEquals(0xFF00FF00, text.getColor());
+		assertFalse(text.isDrawShadow());
+		assertThrows(
+				IllegalStateException.class,
+				() -> text.setComponent(Component.literal("Different content mode"))
+		);
+	}
+
+	@Test
 	void spriteAndTextureSourceRegionsRejectInvalidBoundsAndCoordinates() {
 		IllegalArgumentException sourceException = assertThrows(
 				IllegalArgumentException.class,

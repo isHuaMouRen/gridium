@@ -14,8 +14,8 @@ import java.util.Objects;
 public class FakeItemIcon extends FrameworkElement<FakeItemIcon> {
 	private static final double ICON_SIZE = 16.0;
 
-	private final ItemStack itemStack;
-	private final int seed;
+	private ItemStack itemStack;
+	private int seed;
 
 	public FakeItemIcon(ItemStack itemStack) {
 		this(itemStack, 0);
@@ -30,8 +30,18 @@ public class FakeItemIcon extends FrameworkElement<FakeItemIcon> {
 		return itemStack;
 	}
 
+	public FakeItemIcon setItemStack(ItemStack itemStack) {
+		this.itemStack = Objects.requireNonNull(itemStack, "itemStack");
+		return this;
+	}
+
 	public int getSeed() {
 		return seed;
+	}
+
+	public FakeItemIcon setSeed(int seed) {
+		this.seed = seed;
+		return this;
 	}
 
 	@Override

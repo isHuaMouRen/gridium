@@ -12,7 +12,7 @@ import java.util.Objects;
  * Renders Minecraft's 128-by-128 map view. The state must be populated by MapRenderer before drawing.
  */
 public class MapImage extends FrameworkElement<MapImage> {
-	private final MapRenderState mapRenderState;
+	private MapRenderState mapRenderState;
 
 	public MapImage(MapRenderState mapRenderState) {
 		this.mapRenderState = Objects.requireNonNull(mapRenderState, "mapRenderState");
@@ -20,6 +20,11 @@ public class MapImage extends FrameworkElement<MapImage> {
 
 	public MapRenderState getMapRenderState() {
 		return mapRenderState;
+	}
+
+	public MapImage setMapRenderState(MapRenderState mapRenderState) {
+		this.mapRenderState = Objects.requireNonNull(mapRenderState, "mapRenderState");
+		return this;
 	}
 
 	@Override

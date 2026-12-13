@@ -16,9 +16,9 @@ import java.util.Objects;
 public class ItemDecorations extends FrameworkElement<ItemDecorations> {
 	private static final double ICON_SIZE = 16.0;
 
-	private final Font font;
-	private final ItemStack itemStack;
-	private final @Nullable String countText;
+	private Font font;
+	private ItemStack itemStack;
+	private @Nullable String countText;
 
 	public ItemDecorations(Font font, ItemStack itemStack) {
 		this(font, itemStack, null);
@@ -34,12 +34,27 @@ public class ItemDecorations extends FrameworkElement<ItemDecorations> {
 		return font;
 	}
 
+	public ItemDecorations setFont(Font font) {
+		this.font = Objects.requireNonNull(font, "font");
+		return this;
+	}
+
 	public ItemStack getItemStack() {
 		return itemStack;
 	}
 
+	public ItemDecorations setItemStack(ItemStack itemStack) {
+		this.itemStack = Objects.requireNonNull(itemStack, "itemStack");
+		return this;
+	}
+
 	public @Nullable String getCountText() {
 		return countText;
+	}
+
+	public ItemDecorations setCountText(@Nullable String countText) {
+		this.countText = countText;
+		return this;
 	}
 
 	@Override

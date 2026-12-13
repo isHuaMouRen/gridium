@@ -16,9 +16,10 @@ import java.util.Objects;
 public class ItemIcon extends FrameworkElement<ItemIcon> {
 	private static final double ICON_SIZE = 16.0;
 
-	private final ItemStack itemStack;
-	private final int seed;
-	private final @Nullable LivingEntity owner;
+	private ItemStack itemStack;
+	private int seed;
+	private @Nullable LivingEntity owner;
+	private final boolean owned;
 
 	public ItemIcon(ItemStack itemStack) {
 		this(itemStack, 0);
@@ -28,24 +29,44 @@ public class ItemIcon extends FrameworkElement<ItemIcon> {
 		this.itemStack = Objects.requireNonNull(itemStack, "itemStack");
 		this.seed = seed;
 		this.owner = null;
+		this.owned = false;
 	}
 
 	public ItemIcon(LivingEntity owner, ItemStack itemStack, int seed) {
 		this.itemStack = Objects.requireNonNull(itemStack, "itemStack");
 		this.seed = seed;
 		this.owner = Objects.requireNonNull(owner, "owner");
+		this.owned = true;
 	}
 
 	public ItemStack getItemStack() {
 		return itemStack;
 	}
 
+	public ItemIcon setItemStack(ItemStack itemStack) {
+		this.itemStack = Objects.requireNonNull(itemStack, "itemStack");
+		return this;
+	}
+
 	public int getSeed() {
 		return seed;
 	}
 
+	public ItemIcon setSeed(int seed) {
+		this.seed = seed;
+		return this;
+	}
+
 	public @Nullable LivingEntity getOwner() {
 		return owner;
+	}
+
+	public ItemIcon setOwner(LivingEntity owner) {
+		if (!owned) {
+			throw new IllegalStateException("This item icon was created without an owner");
+		}
+		this.owner = Objects.requireNonNull(owner, "owner");
+		return this;
 	}
 
 	@Override

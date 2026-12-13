@@ -18,6 +18,8 @@ public class DemoScreen extends Screen {
 	private final Screen parent;
 	private Grid grid;
 
+	private Rectangle rect;
+
 	public DemoScreen(Screen parent) {
 		super(Component.literal("Gridium Demo"));
 		this.parent = parent;
@@ -27,7 +29,15 @@ public class DemoScreen extends Screen {
 	protected void init() {
 		grid = new Grid();
 		//GRID START
+		rect = new Rectangle(100, 50, 0xFFFFFFFF);
 		grid
+				.add(rect
+						.setHorizontalAlignment(HorizontalAlignment.RIGHT)
+						.setVerticalAlignment(VerticalAlignment.BOTTOM)
+						.setMargin(new Thickness(10))
+				)
+
+
 				.add(new TextureRectangle(
 						GuiPipeline.TEXTURED,
 						Gridium.id("icon.png"),

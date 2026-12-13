@@ -9,12 +9,17 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
+/**
+ * Draws a filled rectangle. The constructor selects the fill mode; setters update its properties
+ * without changing that mode.
+ */
 public class Rectangle extends FrameworkElement<Rectangle> {
-	private final double width;
-	private final double height;
-	private final @Nullable Integer color;
-	private final @Nullable GuiPipeline renderPipeline;
-	private final @Nullable TextureSetup textureSetup;
+	private double width;
+	private double height;
+	private @Nullable Integer color;
+	private @Nullable GuiPipeline renderPipeline;
+	private @Nullable TextureSetup textureSetup;
+	private final Mode mode;
 
 	public Rectangle(double width, double height, int color) {
 		this(width, height, color, null, null);
@@ -47,18 +52,57 @@ public class Rectangle extends FrameworkElement<Rectangle> {
 		this.color = color;
 		this.renderPipeline = renderPipeline;
 		this.textureSetup = textureSetup;
+		this.mode = textureSetup != null
+				? Mode.TEXTURE
+				: renderPipeline != null ? Mode.PIPELINE_COLOR : Mode.COLOR;
+	}
+
+	public double getWidth() {
+		return width;
+	}
+
+	public Rectangle setWidth(double width) {
+		this.width = new Size(width, height).getWidth();
+		return this;
+	}
+
+	public double getHeight() {
+		return height;
+	}
+
+	public Rectangle setHeight(double height) {
+		this.height = new Size(width, height).getHeight();
+		return this;
 	}
 
 	public @Nullable Integer getColor() {
 		return color;
 	}
 
+	public Rectangle setColor(int color) {
+		requireMode(Mode.COLOR, Mode.PIPELINE_COLOR);
+		this.color = color;
+		return this;
+	}
+
 	public @Nullable GuiPipeline getRenderPipeline() {
 		return renderPipeline;
 	}
 
+	public Rectangle setRenderPipeline(GuiPipeline renderPipeline) {
+		requireMode(Mode.PIPELINE_COLOR, Mode.TEXTURE);
+		this.renderPipeline = Objects.requireNonNull(renderPipeline, "renderPipeline");
+		return this;
+	}
+
 	public @Nullable TextureSetup getTextureSetup() {
 		return textureSetup;
+	}
+
+	public Rectangle setTextureSetup(TextureSetup textureSetup) {
+		requireMode(Mode.TEXTURE);
+		this.textureSetup = Objects.requireNonNull(textureSetup, "textureSetup");
+		return this;
 	}
 
 	@Override
@@ -74,5 +118,20 @@ public class Rectangle extends FrameworkElement<Rectangle> {
 	@Override
 	protected void renderOverride(GridRenderer renderer) {
 		renderer.render(this);
+	}
+
+	private void requireMode(Mode... supportedModes) {
+		for (Mode supportedMode : supportedModes) {
+			if (mode == supportedMode) {
+				return;
+			}
+		}
+		throw new IllegalStateException("This property is not available for the rectangle's rendering mode");
+	}
+
+	private enum Mode {
+		COLOR,
+		PIPELINE_COLOR,
+		TEXTURE
 	}
 }
