@@ -1,5 +1,11 @@
 # Change Logs
 
+## 1.0.2+26.3
+
+### Updates
+
+* Added setters and getters for each control, allowing control parameters to be adjusted after instantiation.
+
 ## 1.0.1+26.3
 
 ### Changes
