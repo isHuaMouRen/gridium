@@ -11,17 +11,21 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
+/**
+ * Draws text using the content mode selected by its constructor. Content setters update that mode
+ * without switching between plain, formatted, wrapped, and backdrop text.
+ */
 public class Text extends FrameworkElement<Text> {
-	private final Font font;
+	private Font font;
 	private final ContentType contentType;
-	private final @Nullable String string;
-	private final @Nullable FormattedCharSequence formattedCharSequence;
-	private final @Nullable Component component;
-	private final @Nullable FormattedText formattedText;
-	private final int wrapWidth;
-	private final int backdropWidth;
-	private final int color;
-	private final boolean drawShadow;
+	private @Nullable String string;
+	private @Nullable FormattedCharSequence formattedCharSequence;
+	private @Nullable Component component;
+	private @Nullable FormattedText formattedText;
+	private int wrapWidth;
+	private int backdropWidth;
+	private int color;
+	private boolean drawShadow;
 
 	public Text(Font font, @Nullable String string, int color) {
 		this(font, ContentType.STRING, string, null, null, null, 0, 0, color, true);
@@ -111,36 +115,94 @@ public class Text extends FrameworkElement<Text> {
 		return font;
 	}
 
+	public Text setFont(Font font) {
+		this.font = Objects.requireNonNull(font, "font");
+		return this;
+	}
+
 	public Component getComponent() {
 		return Objects.requireNonNull(component, "Text content is not a Component");
+	}
+
+	public Text setComponent(Component component) {
+		requireContentType(ContentType.COMPONENT, ContentType.BACKDROP);
+		this.component = Objects.requireNonNull(component, "component");
+		return this;
 	}
 
 	public @Nullable String getString() {
 		return string;
 	}
 
+	public Text setString(@Nullable String string) {
+		requireContentType(ContentType.STRING);
+		this.string = string;
+		return this;
+	}
+
 	public FormattedCharSequence getFormattedCharSequence() {
 		return Objects.requireNonNull(formattedCharSequence, "Text content is not a FormattedCharSequence");
+	}
+
+	public Text setFormattedCharSequence(FormattedCharSequence formattedCharSequence) {
+		requireContentType(ContentType.FORMATTED_CHAR_SEQUENCE);
+		this.formattedCharSequence = Objects.requireNonNull(
+				formattedCharSequence,
+				"formattedCharSequence"
+		);
+		return this;
 	}
 
 	public FormattedText getFormattedText() {
 		return Objects.requireNonNull(formattedText, "Text content is not FormattedText for word wrapping");
 	}
 
+	public Text setFormattedText(FormattedText formattedText) {
+		requireContentType(ContentType.WRAPPED);
+		this.formattedText = Objects.requireNonNull(formattedText, "formattedText");
+		return this;
+	}
+
 	public int getWrapWidth() {
 		return wrapWidth;
+	}
+
+	public Text setWrapWidth(int wrapWidth) {
+		requireContentType(ContentType.WRAPPED);
+		this.wrapWidth = requireWrapWidth(wrapWidth);
+		return this;
 	}
 
 	public int getBackdropWidth() {
 		return backdropWidth;
 	}
 
+	public Text setBackdropWidth(int backdropWidth) {
+		requireContentType(ContentType.BACKDROP);
+		this.backdropWidth = requireBackdropWidth(backdropWidth);
+		return this;
+	}
+
 	public int getColor() {
 		return color;
 	}
 
+	public Text setColor(int color) {
+		this.color = color;
+		return this;
+	}
+
 	public boolean drawsShadow() {
 		return drawShadow;
+	}
+
+	public boolean isDrawShadow() {
+		return drawShadow;
+	}
+
+	public Text setDrawShadow(boolean drawShadow) {
+		this.drawShadow = drawShadow;
+		return this;
 	}
 
 	@Override
@@ -183,6 +245,15 @@ public class Text extends FrameworkElement<Text> {
 			throw new IllegalArgumentException("backdropWidth must be non-negative");
 		}
 		return backdropWidth;
+	}
+
+	private void requireContentType(ContentType... supportedTypes) {
+		for (ContentType supportedType : supportedTypes) {
+			if (contentType == supportedType) {
+				return;
+			}
+		}
+		throw new IllegalStateException("This property is not available for the text's content type");
 	}
 
 	private enum ContentType {

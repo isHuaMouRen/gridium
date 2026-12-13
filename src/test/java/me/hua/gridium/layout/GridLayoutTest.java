@@ -1,5 +1,6 @@
 package me.hua.gridium.layout;
 
+import me.hua.gridium.controls.Rectangle;
 import me.hua.gridium.core.HorizontalAlignment;
 import me.hua.gridium.core.Rect;
 import me.hua.gridium.core.Size;
@@ -12,6 +13,24 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class GridLayoutTest {
+	@Test
+	void rectangleSizeUpdatesAreUsedByTheNextLayoutPass() {
+		Grid grid = new Grid();
+		Rectangle rectangle = new Rectangle(80.0, 4.0, 0xFF00FF00)
+				.setHorizontalAlignment(HorizontalAlignment.LEFT)
+				.setVerticalAlignment(VerticalAlignment.BOTTOM);
+		grid.add(rectangle);
+
+		layout(grid, new Rect(0.0, 0.0, 320.0, 240.0));
+		assertBounds(rectangle, new Rect(0.0, 236.0, 80.0, 4.0));
+
+		rectangle.setWidth(125.0);
+		layout(grid, new Rect(0.0, 0.0, 320.0, 240.0));
+
+		assertEquals(125.0, rectangle.getDesiredSize().getWidth());
+		assertBounds(rectangle, new Rect(0.0, 236.0, 125.0, 4.0));
+	}
+
 	@Test
 	void defaultAlignmentPlacesChildAtTopLeft() {
 		Grid grid = new Grid();

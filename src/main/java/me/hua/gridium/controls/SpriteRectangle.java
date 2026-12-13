@@ -10,15 +10,20 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
+/**
+ * Draws a GUI sprite. Its constructor selects the sprite source and rendering mode; setters update
+ * properties of that mode without switching sources or modes.
+ */
 public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
-	private final RenderPipeline renderPipeline;
-	private final @Nullable Identifier spriteId;
-	private final @Nullable TextureAtlasSprite sprite;
-	private final double width;
-	private final double height;
-	private final int color;
-	private final @Nullable Float alpha;
-	private final @Nullable SourceRegion sourceRegion;
+	private RenderPipeline renderPipeline;
+	private @Nullable Identifier spriteId;
+	private @Nullable TextureAtlasSprite sprite;
+	private double width;
+	private double height;
+	private int color;
+	private @Nullable Float alpha;
+	private @Nullable SourceRegion sourceRegion;
+	private final SourceMode sourceMode;
 
 	public SpriteRectangle(RenderPipeline renderPipeline, Identifier spriteId, double width, double height) {
 		this(renderPipeline, spriteId, width, height, -1, null, null);
@@ -116,6 +121,7 @@ public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
 		this.color = color;
 		this.alpha = null;
 		this.sourceRegion = null;
+		this.sourceMode = SourceMode.ATLAS_SPRITE;
 	}
 
 	private SpriteRectangle(
@@ -136,30 +142,86 @@ public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
 		this.color = color;
 		this.alpha = alpha;
 		this.sourceRegion = sourceRegion;
+		this.sourceMode = sourceRegion != null
+				? SourceMode.SOURCE_REGION
+				: alpha != null ? SourceMode.ALPHA : SourceMode.COLOR;
 	}
 
 	public RenderPipeline getRenderPipeline() {
 		return renderPipeline;
 	}
 
+	public SpriteRectangle setRenderPipeline(RenderPipeline renderPipeline) {
+		this.renderPipeline = Objects.requireNonNull(renderPipeline, "renderPipeline");
+		return this;
+	}
+
 	public @Nullable Identifier getSpriteId() {
 		return spriteId;
+	}
+
+	public SpriteRectangle setSpriteId(Identifier spriteId) {
+		requireSourceMode(SourceMode.ALPHA, SourceMode.SOURCE_REGION, SourceMode.COLOR);
+		this.spriteId = Objects.requireNonNull(spriteId, "spriteId");
+		return this;
 	}
 
 	public @Nullable TextureAtlasSprite getSprite() {
 		return sprite;
 	}
 
+	public SpriteRectangle setSprite(TextureAtlasSprite sprite) {
+		requireSourceMode(SourceMode.ATLAS_SPRITE);
+		this.sprite = Objects.requireNonNull(sprite, "sprite");
+		return this;
+	}
+
+	public double getWidth() {
+		return width;
+	}
+
+	public SpriteRectangle setWidth(double width) {
+		this.width = new Size(width, height).getWidth();
+		return this;
+	}
+
+	public double getHeight() {
+		return height;
+	}
+
+	public SpriteRectangle setHeight(double height) {
+		this.height = new Size(width, height).getHeight();
+		return this;
+	}
+
 	public int getColor() {
 		return color;
+	}
+
+	public SpriteRectangle setColor(int color) {
+		requireSourceMode(SourceMode.ATLAS_SPRITE, SourceMode.SOURCE_REGION, SourceMode.COLOR);
+		this.color = color;
+		return this;
 	}
 
 	public @Nullable Float getAlpha() {
 		return alpha;
 	}
 
+	public SpriteRectangle setAlpha(float alpha) {
+		requireSourceMode(SourceMode.ALPHA);
+		this.alpha = requireAlpha(alpha);
+		return this;
+	}
+
 	public @Nullable SourceRegion getSourceRegion() {
 		return sourceRegion;
+	}
+
+	public SpriteRectangle setSourceRegion(SourceRegion sourceRegion) {
+		requireSourceMode(SourceMode.SOURCE_REGION);
+		this.sourceRegion = Objects.requireNonNull(sourceRegion, "sourceRegion");
+		return this;
 	}
 
 	@Override
@@ -206,5 +268,21 @@ public class SpriteRectangle extends FrameworkElement<SpriteRectangle> {
 			throw new IllegalArgumentException("alpha must be between 0.0 and 1.0");
 		}
 		return alpha;
+	}
+
+	private void requireSourceMode(SourceMode... supportedModes) {
+		for (SourceMode supportedMode : supportedModes) {
+			if (sourceMode == supportedMode) {
+				return;
+			}
+		}
+		throw new IllegalStateException("This property is not available for the sprite's rendering mode");
+	}
+
+	private enum SourceMode {
+		ATLAS_SPRITE,
+		ALPHA,
+		SOURCE_REGION,
+		COLOR
 	}
 }

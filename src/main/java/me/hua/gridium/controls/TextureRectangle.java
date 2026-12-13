@@ -11,16 +11,21 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
+/**
+ * Draws a texture rectangle. Its constructor selects the texture source and sampling mode; setters
+ * update properties of that mode without switching backends.
+ */
 public class TextureRectangle extends FrameworkElement<TextureRectangle> {
-	private final @Nullable Identifier texture;
-	private final @Nullable GpuTextureView textureView;
-	private final @Nullable GpuSampler sampler;
-	private final double width;
-	private final double height;
-	private final @Nullable UvRegion uvRegion;
-	private final @Nullable RenderPipeline renderPipeline;
-	private final @Nullable PixelRegion pixelRegion;
-	private final int color;
+	private @Nullable Identifier texture;
+	private @Nullable GpuTextureView textureView;
+	private @Nullable GpuSampler sampler;
+	private double width;
+	private double height;
+	private @Nullable UvRegion uvRegion;
+	private @Nullable RenderPipeline renderPipeline;
+	private @Nullable PixelRegion pixelRegion;
+	private int color;
+	private final RenderingMode renderingMode;
 
 	public TextureRectangle(Identifier texture, double width, double height) {
 		this(texture, width, height, new UvRegion(0.0F, 1.0F, 0.0F, 1.0F));
@@ -49,6 +54,7 @@ public class TextureRectangle extends FrameworkElement<TextureRectangle> {
 		this.renderPipeline = null;
 		this.pixelRegion = null;
 		this.color = -1;
+		this.renderingMode = RenderingMode.IDENTIFIER_UV;
 	}
 
 	public TextureRectangle(
@@ -101,6 +107,7 @@ public class TextureRectangle extends FrameworkElement<TextureRectangle> {
 		this.renderPipeline = Objects.requireNonNull(renderPipeline, "renderPipeline");
 		this.pixelRegion = new PixelRegion(u, v, sourceWidth, sourceHeight, textureWidth, textureHeight);
 		this.color = color;
+		this.renderingMode = RenderingMode.IDENTIFIER_PIXEL;
 	}
 
 	public TextureRectangle(
@@ -132,34 +139,95 @@ public class TextureRectangle extends FrameworkElement<TextureRectangle> {
 		this.renderPipeline = null;
 		this.pixelRegion = null;
 		this.color = -1;
+		this.renderingMode = RenderingMode.GPU_UV;
 	}
 
 	public @Nullable Identifier getTexture() {
 		return texture;
 	}
 
+	public TextureRectangle setTexture(Identifier texture) {
+		requireRenderingMode(RenderingMode.IDENTIFIER_UV, RenderingMode.IDENTIFIER_PIXEL);
+		this.texture = Objects.requireNonNull(texture, "texture");
+		return this;
+	}
+
 	public @Nullable GpuTextureView getTextureView() {
 		return textureView;
+	}
+
+	public TextureRectangle setTextureView(GpuTextureView textureView) {
+		requireRenderingMode(RenderingMode.GPU_UV);
+		this.textureView = Objects.requireNonNull(textureView, "textureView");
+		return this;
 	}
 
 	public @Nullable GpuSampler getSampler() {
 		return sampler;
 	}
 
+	public TextureRectangle setSampler(GpuSampler sampler) {
+		requireRenderingMode(RenderingMode.GPU_UV);
+		this.sampler = Objects.requireNonNull(sampler, "sampler");
+		return this;
+	}
+
+	public double getWidth() {
+		return width;
+	}
+
+	public TextureRectangle setWidth(double width) {
+		this.width = new Size(width, height).getWidth();
+		return this;
+	}
+
+	public double getHeight() {
+		return height;
+	}
+
+	public TextureRectangle setHeight(double height) {
+		this.height = new Size(width, height).getHeight();
+		return this;
+	}
+
 	public @Nullable UvRegion getUvRegion() {
 		return uvRegion;
+	}
+
+	public TextureRectangle setUvRegion(UvRegion uvRegion) {
+		requireRenderingMode(RenderingMode.IDENTIFIER_UV, RenderingMode.GPU_UV);
+		this.uvRegion = Objects.requireNonNull(uvRegion, "uvRegion");
+		return this;
 	}
 
 	public @Nullable RenderPipeline getRenderPipeline() {
 		return renderPipeline;
 	}
 
+	public TextureRectangle setRenderPipeline(RenderPipeline renderPipeline) {
+		requireRenderingMode(RenderingMode.IDENTIFIER_PIXEL);
+		this.renderPipeline = Objects.requireNonNull(renderPipeline, "renderPipeline");
+		return this;
+	}
+
 	public @Nullable PixelRegion getPixelRegion() {
 		return pixelRegion;
 	}
 
+	public TextureRectangle setPixelRegion(PixelRegion pixelRegion) {
+		requireRenderingMode(RenderingMode.IDENTIFIER_PIXEL);
+		this.pixelRegion = Objects.requireNonNull(pixelRegion, "pixelRegion");
+		return this;
+	}
+
 	public int getColor() {
 		return color;
+	}
+
+	public TextureRectangle setColor(int color) {
+		requireRenderingMode(RenderingMode.IDENTIFIER_PIXEL);
+		this.color = color;
+		return this;
 	}
 
 	@Override
@@ -212,5 +280,20 @@ public class TextureRectangle extends FrameworkElement<TextureRectangle> {
 		if (!Float.isFinite(value)) {
 			throw new IllegalArgumentException(name + " must be finite");
 		}
+	}
+
+	private void requireRenderingMode(RenderingMode... supportedModes) {
+		for (RenderingMode supportedMode : supportedModes) {
+			if (renderingMode == supportedMode) {
+				return;
+			}
+		}
+		throw new IllegalStateException("This property is not available for the texture's rendering mode");
+	}
+
+	private enum RenderingMode {
+		IDENTIFIER_UV,
+		IDENTIFIER_PIXEL,
+		GPU_UV
 	}
 }
