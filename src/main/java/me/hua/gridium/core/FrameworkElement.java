@@ -40,6 +40,12 @@ public abstract class FrameworkElement<T extends FrameworkElement<T>> extends UI
 		return self();
 	}
 
+	@Override
+	public T setVisible(boolean visible) {
+		super.setVisible(visible);
+		return self();
+	}
+
 	public final Thickness getMargin() {
 		return margin;
 	}

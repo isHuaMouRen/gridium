@@ -1,5 +1,11 @@
 # Change Logs
 
+## 1.0.3+26.3
+
+### 更新
+
+* 现在 `UIElement/FrameworkElement.setVisible(boolean)` 返回控件自身，支持链式调用
+
 ## 1.0.2+26.3
 
 ### 更新
