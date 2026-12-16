@@ -155,7 +155,7 @@ class MinecraftWidgetTest {
 		}).size(80, 20).build();
 		MinecraftWidget element = new MinecraftWidget(widget);
 
-		element.setVisible(false);
+		assertSame(element, element.setVisible(false));
 
 		assertFalse(element.isVisible());
 		assertFalse(widget.isVisible());
@@ -163,7 +163,7 @@ class MinecraftWidgetTest {
 		widget.setVisible(true);
 		assertFalse(element.isVisible());
 
-		element.setVisible(true);
+		assertSame(element, element.setVisible(true));
 		assertTrue(element.isVisible());
 		assertTrue(widget.isVisible());
 	}

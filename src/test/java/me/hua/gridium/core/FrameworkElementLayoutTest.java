@@ -10,6 +10,8 @@ class FrameworkElementLayoutTest {
 	@Test
 	void measureAccountsForMarginsAndLayoutScale() {
 		FixedElement element = new FixedElement(10.0, 5.0)
+				.setVisible(false)
+				.setVisible(true)
 				.setMargin(new Thickness(1.0, 2.0, 3.0, 4.0))
 				.setLayoutScale(2.0, 3.0);
 

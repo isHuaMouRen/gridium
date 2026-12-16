@@ -39,8 +39,9 @@ public class UIElement {
 	 * {@link #arrange(Rect)} again, or run the owning container's next layout pass, to update
 	 * the layout.</p>
 	 */
-	public void setVisible(boolean visible) {
+	public UIElement setVisible(boolean visible) {
 		this.visible = visible;
+		return this;
 	}
 
 	/** Returns the panel that owns this element, or {@code null} if it is not attached. */

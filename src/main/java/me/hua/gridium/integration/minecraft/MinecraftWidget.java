@@ -76,9 +76,10 @@ public class MinecraftWidget extends FrameworkElement<MinecraftWidget> {
 	}
 
 	@Override
-	public void setVisible(boolean visible) {
+	public MinecraftWidget setVisible(boolean visible) {
 		super.setVisible(visible);
 		widget.setVisible(visible);
+		return this;
 	}
 
 	@Override
