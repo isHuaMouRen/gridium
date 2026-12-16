@@ -1,5 +1,11 @@
 # Change Logs
 
+## 1.0.3+26.3
+
+### Update
+
+* `UIElement/FrameworkElement.setVisible(boolean)` now returns the control itself, enabling method chaining.
+
 ## 1.0.2+26.3
 
 ### Updates
