@@ -71,9 +71,9 @@ Gridium 的封装是在原生绘制能力之上增加布局与更易用的调用
 
 ## 6. 当前仓库约束与代码组织
 
-- 项目使用 Fabric Loom、Fabric Loader、Fabric API 和 Java 25，包名前缀为 `me.hua.gridium`。
-- Java 源码位于 `src/main/java`，资源位于 `src/main/resources`。
-- 以仓库依赖的 Minecraft 版本和实际 API 为准，不得假设其他版本的图形对象或方法兼容。
+- 项目使用 Fabric Loom、Fabric Loader、Fabric API 和 Java 25，包名前缀为 `me.hua.gridium`；根项目是聚合器，Minecraft 版本项目位于根目录的 `26.3/` 和 `26.4/`。
+- 版本无关源码、测试和资源分别位于 `src/shared/java`、`src/shared/test/java` 和 `src/shared/resources`；Minecraft API 适配源码、版本专属测试和 `fabric.mod.json` 放在对应版本项目中。
+- 以正在构建的版本项目依赖和实际 Minecraft API 为准，不得假设不同版本的图形对象或方法兼容。
 - 遵循现有包职责：`me.hua.gridium.core` 放基础布局模型，`me.hua.gridium.layout` 放布局容器与算法，`me.hua.gridium.controls` 放承载绘制内容并参与布局的元素，`me.hua.gridium.rendering` 放布局结果到 Minecraft 原生绘制 API 的适配。
 - `controls` 中的绘制元素不意味着要另建一套脱离原生绘制能力的控件体系；它们应遵循“构造定义画什么，链式调用定义画在哪”的边界。
 - 不擅自更换 Mod Loader、Minecraft 版本、项目定位或引入未讨论的框架和依赖。
@@ -115,7 +115,8 @@ Gridium 的封装是在原生绘制能力之上增加布局与更易用的调用
 需要交互或视觉验证时，可运行：
 
 ```bash
-./gradlew runClient
+./gradlew :26.3:runClient
+./gradlew :26.4:runClient
 ```
 
 仅修改说明文档时无需编译。报告验证结果时，明确说明已运行和未运行的检查。

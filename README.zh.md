@@ -4,7 +4,7 @@
 
 ---
 
-<img src="src/main/resources/assets/gridium/icon.png" alt="Gridium" width="128">
+<img src="src/shared/resources/assets/gridium/icon.png" alt="Gridium" width="128">
 
 **Gridium** 是一个面向 Minecraft Java Edition Fabric Mod 的 UI 布局框架。它为 Minecraft 原生图形绘制能力提供布局支持：开发者描述绘制内容和布局意图，Gridium 负责测量、排列并计算绘制位置，减少手工计算屏幕坐标的需要。
 
@@ -50,7 +50,11 @@ grid.add(new Text(font, Component.literal("Gridium"), 0xFFFFFFFF)
 grid.draw(graphics, mouseX, mouseY, partialTick);
 ```
 
-一个最小的实现示例； `font` 、 `graphics` 、 `mouseX/Y` 和 `partialTick` 来自 Screen 生命周期。完整可复制的 Screen、布局行为、动态增删和原生 Widget 桥接示例见[详细编写指南](./GUIDE.zh.md)。仓库还提供了[演示屏幕](./src/main/java/me/hua/gridium/screen/DemoScreen.java) 以供参考。
+一个最小的实现示例； `font` 、 `graphics` 、 `mouseX/Y` 和 `partialTick` 来自 Screen 生命周期。完整可复制的 Screen、布局行为、动态增删和原生 Widget 桥接示例见[详细编写指南](./GUIDE.zh.md)。仓库还提供了[演示屏幕](./26.4/src/main/java/me/hua/gridium/screen/DemoScreen.java) 以供参考。
+
+## 构建
+
+运行 `./gradlew build` 会构建并测试 Minecraft 26.3 和 26.4。单独构建某个版本时，运行 `./gradlew :26.3:build` 或 `./gradlew :26.4:build`。
 
 ## 屏幕截图
 

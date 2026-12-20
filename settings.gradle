@@ -11,3 +11,5 @@ pluginManagement {
 
 // Should match your modid
 rootProject.name = 'gridium'
+
+include '26.3', '26.4'

@@ -22,7 +22,7 @@ dependencies {
 }
 ```
 
-将 `<version>` 替换为目标 Gridium 版本。当前项目以 Minecraft `~26.4` 、Fabric Loader `>=0.20.1` 和 Java `>=25` 为目标；Fabric API 为必需依赖。
+将 `<version>` 替换为目标 Gridium 版本。本指南以 Minecraft `~26.4` 为目标，仓库也会构建 Minecraft 26.3 版本。两者均使用 Fabric Loader `>=0.20.1` 和 Java `>=25`，并要求 Fabric API。
 
 ## 完整 Screen 示例
 
@@ -169,4 +169,4 @@ grid.add(new MinecraftWidget(button)
 
 ## 更多示例
 
-仓库演示屏幕展示了多种控件、布局和绘制适配：[DemoScreen.java](./src/main/java/me/hua/gridium/screen/DemoScreen.java)、[DemoWidgetsScreen.java](./src/main/java/me/hua/gridium/screen/DemoWidgetsScreen.java)。
+仓库演示屏幕展示了多种控件、布局和绘制适配：[DemoScreen.java](./26.4/src/main/java/me/hua/gridium/screen/DemoScreen.java)、[DemoWidgetsScreen.java](./26.4/src/main/java/me/hua/gridium/screen/DemoWidgetsScreen.java)。

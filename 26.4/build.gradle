@@ -1,0 +1,14 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+	id 'jacoco'
+}
+
+group = rootProject.group
+version = '1.0.3+26.4'
+
+ext.minecraft_version = '26.4'
+ext.fabric_api_version = '0.169.3+26.4'
+ext.modmenu_version = '22.0.0-rc.1'
+
+apply from: rootProject.file("gradle/gridium-mod.gradle")

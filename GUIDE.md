@@ -22,7 +22,7 @@ dependencies {
 }
 ```
 
-Replace `<version>` with the target Gridium version. The current project targets Minecraft `~26.4` , Fabric Loader `>=0.20.1` , and Java `>=25` ; Fabric API is a required dependency.
+Replace `<version>` with the target Gridium version. This guide targets Minecraft `~26.4`; the repository also builds a Minecraft 26.3 variant. Both use Fabric Loader `>=0.20.1` and Java `>=25`, with Fabric API as a required dependency.
 
 ## Complete Screen Example
 
@@ -169,4 +169,4 @@ Therefore, dynamically removing one Widget requires the Screen to call both `Pan
 
 ## More examples
 
-The warehouse demo screen shows a variety of controls, layouts and drawing adaptations: [DemoScreen.java](./src/main/java/me/hua/gridium/screen/DemoScreen.java), [DemoWidgetsScreen.java](./src/main/java/me/hua/gridium/screen/DemoWidgetsScreen.java).
+The warehouse demo screen shows a variety of controls, layouts and drawing adaptations: [DemoScreen.java](./26.4/src/main/java/me/hua/gridium/screen/DemoScreen.java), [DemoWidgetsScreen.java](./26.4/src/main/java/me/hua/gridium/screen/DemoWidgetsScreen.java).
