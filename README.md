@@ -4,7 +4,7 @@
 
 ---
 
-<img src="src/shared/resources/assets/gridium/icon.png" alt="Gridium" width="128">
+<img src="26.4/src/main/resources/assets/gridium/icon.png" alt="Gridium" width="128">
 
 **Gridium** is a UI layout framework for Minecraft Java Edition Fabric mods. It provides layout support for Minecraft's native graphics drawing capabilities: developers describe drawing content and layout intent, while Gridium handles measurement, arrangement, and drawing-position calculation, reducing the need for manual screen-coordinate calculations.
 
