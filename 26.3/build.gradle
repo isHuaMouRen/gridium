@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'net.fabricmc.fabric-loom' version "${loom_version_26_3}"
 	id 'maven-publish'
 	id 'jacoco'
 }
@@ -20,7 +20,7 @@ repositories {
 
 dependencies {
 	minecraft "com.mojang:minecraft:26.3"
-	implementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation "net.fabricmc:fabric-loader:${loader_version_26_3}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version_26_3}"
 	implementation "com.terraformersmc:modmenu:${modmenu_version_26_3}"
 
